@@ -1,4 +1,4 @@
-# Ruleset
+## Ruleset
 ```javascript
 d.run({
     approval: {
@@ -13,5 +13,41 @@ d.run({
     }
 });   
 ```
-# Inference
+## Inference
 
+```javascript
+d.run({
+    approval: {
+        r1: {
+            when: { $gt: { amount: 1000 }},
+            run: function(s) { console.log('denied'); }
+        },
+        r2: {
+            whenAll: { 
+                m: { $lte: { amount: 1000 }},
+            }
+            run: function(s) { s.state = 'pending'; }
+        },
+        r3: {
+            whenAll: {
+                s: { $s: { state = 'pending' }},
+                m: { subject: 'approved' } 
+            },
+            run: function(s) { 
+                s.state = 'approved';
+                console.log('approved'); 
+            }
+        },
+        r4: {
+            whenAll: {
+                s: { $s: { state = 'pending' }},
+                m: { subject: 'denied' } 
+            },
+            run: function(s) { 
+                s.state = 'denied';
+                console.log('denied'); 
+            }
+        }
+    }
+});
+```

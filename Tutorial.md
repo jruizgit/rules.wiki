@@ -14,6 +14,30 @@ d.run({
     }
 });   
 ```
+## Timers
+```javascript
+var d = require('durable');
+d.run({
+    approval: {
+        r1: {
+            when: { $gt: { amount: 1000 }},
+            run: function(s) { console.log('denied'); }
+        },
+        r2: {
+            when: { $lte: { amount: 1000 }},
+            run: function(s) { s.startTimer('timeout', 300); }
+        },
+        r3: {
+            when: { subject: 'approved' },
+            run: function(s) { console.log('approved'); }
+        },
+        r4: {
+            when: { $t: 'timeout' },
+            run: function(s) { console.log('denied'); }
+        },
+    }
+});   
+```
 ## Inference
 
 ```javascript
@@ -35,7 +59,9 @@ d.run({
                 $s: { $nex = { state: 1 }}, 
                 $m: { $lte: { amount: 1000 }}
             }
-            run: function(s) { s.state = 'pending'; }
+            run: function(s) { 
+                s.state = 'pending'; 
+            }
         },
         r3: {
             whenAll: {

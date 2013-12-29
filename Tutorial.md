@@ -4,11 +4,11 @@ var d = require('durable');
 d.run({
     approval: {
         r1: {
-            when: { $gt: { amount: 1000 }},
+            when: { $gt: { amount: 1000 } },
             run: function(s) { console.log('denied'); }
         },
         r2: {
-            when: { $lte: { amount: 1000 }},
+            when: { $lte: { amount: 1000 } },
             run: function(s) { console.log('approved'); }
         }
     }
@@ -20,11 +20,11 @@ var d = require('durable');
 d.run({
     approval: {
         r1: {
-            when: { $gt: { amount: 1000 }},
+            when: { $gt: { amount: 1000 } },
             run: function(s) { console.log('denied'); }
         },
         r2: {
-            when: { $lte: { amount: 1000 }},
+            when: { $lte: { amount: 1000 } },
             run: function(s) { s.startTimer('timeout', 300); }
         },
         r3: {
@@ -43,15 +43,15 @@ d.run({
     approval: {
         r1: {
             whenAll: {
-                $s: { $nex: { state: 1 }}, 
-                $m: { $gt: { amount: 1000 }}
+                $s: { $nex: { state: 1 } }, 
+                $m: { $gt: { amount: 1000 } }
             }
             run: deny
         },
         r2: {
             whenAll: {
-                $s: { $nex: { state: 1 }}, 
-                $m: { $lte: { amount: 1000 }}
+                $s: { $nex: { state: 1 } }, 
+                $m: { $lte: { amount: 1000 } }
             }
             run: requestApproval
         },
@@ -82,29 +82,33 @@ d.run({
     approval$state: {
         input: {
             deny: {
-                when: { $gt: { amount: 1000 }},
+                when: { $gt: { amount: 1000 } },
                 run: denied,
                 to: 'denied'
             },
             request: {
-                when: { $lte: { amount: 1000 }},
+                when: { $lte: { amount: 1000 } },
                 run: requestApproval,
                 to: 'pending'
             }
         },
         pending: {
             request: {
-                when: ,
+                whenAll: {
+                    $s: { $lt: { i: 3 } },
+                    $m: { $t: 'timeout' }
+                },
                 run: requestApproval,
                 to: 'pending'
             },
             approve: {
-                when: ,
+                when: { subject: 'approve' },
                 run: approved,
                 to: 'approved'
             },
             deny: {
-                when: ,
+                whenAny: {
+                },
                 run: denied,
                 to: 'denied'
             }

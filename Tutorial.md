@@ -1,5 +1,6 @@
 ## Ruleset
 ```javascript
+var d = require('durable');
 d.run({
     approval: {
         r1: {
@@ -16,6 +17,7 @@ d.run({
 ## Inference
 
 ```javascript
+var d = require('durable');
 d.run({
     approval: {
         r1: {

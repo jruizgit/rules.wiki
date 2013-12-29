@@ -11,7 +11,7 @@ d.run({
             run: function(s) { console.log('approved'); }
         }
     }
-});  
-
+});   
+```
 # Inference
 

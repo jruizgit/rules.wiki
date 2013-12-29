@@ -43,7 +43,7 @@ d.run({
     approval: {
         r1: {
             whenAll: {
-                $s: { $nex = { state: 1 }}, 
+                $s: { $nex: { state: 1 }}, 
                 $m: { $gt: { amount: 1000 }}
             }
             run: deny
@@ -76,3 +76,43 @@ d.run({
 });
 ```
 ### Statechart
+```javascript
+var d = require('durable');
+d.run({
+    approval$state: {
+        input: {
+            deny: {
+                when: { $gt: { amount: 1000 }},
+                run: denied,
+                to: 'denied'
+            },
+            request: {
+                when: { $lte: { amount: 1000 }},
+                run: requestApproval,
+                to: 'pending'
+            }
+        },
+        pending: {
+            request: {
+                when: ,
+                run: requestApproval,
+                to: 'pending'
+            },
+            approve: {
+                when: ,
+                run: approved,
+                to: 'approved'
+            },
+            deny: {
+                when: ,
+                run: denied,
+                to: 'denied'
+            }
+        },
+        denied: {
+        },
+        approved: {
+        }
+    }
+});
+```

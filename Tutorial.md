@@ -19,19 +19,26 @@ d.run({
 d.run({
     approval: {
         r1: {
-            when: { $gt: { amount: 1000 }},
-            run: function(s) { console.log('denied'); }
+            whenAll: {
+                $s: { $nex = { state: 1 }}, 
+                $m: { $gt: { amount: 1000 }}
+            }
+            run: function(s) { 
+                s.state = 'denied';
+                console.log('denied'); 
+            }
         },
         r2: {
-            whenAll: { 
-                m: { $lte: { amount: 1000 }},
+            whenAll: {
+                $s: { $nex = { state: 1 }}, 
+                $m: { $lte: { amount: 1000 }}
             }
             run: function(s) { s.state = 'pending'; }
         },
         r3: {
             whenAll: {
-                s: { $s: { state = 'pending' }},
-                m: { subject: 'approved' } 
+                $s: { state = 'pending' },
+                $m: { subject: 'approved' } 
             },
             run: function(s) { 
                 s.state = 'approved';
@@ -40,8 +47,8 @@ d.run({
         },
         r4: {
             whenAll: {
-                s: { $s: { state = 'pending' }},
-                m: { subject: 'denied' } 
+                $s: { state = 'pending' },
+                $m: { subject: 'denied' } 
             },
             run: function(s) { 
                 s.state = 'denied';

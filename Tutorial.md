@@ -14,6 +14,8 @@ d.run({
     }
 });   
 ```
+## Actions
+
 ## Timers
 ```javascript
 var d = require('durable');
@@ -28,12 +30,8 @@ d.run({
             run: function(s) { s.startTimer('timeout', 300); }
         },
         r3: {
-            when: { subject: 'approved' },
-            run: function(s) { console.log('approved'); }
-        },
-        r4: {
             when: { $t: 'timeout' },
-            run: function(s) { console.log('denied'); }
+            run: function(s) { console.log('timed out'); }
         },
     }
 });   
@@ -49,39 +47,31 @@ d.run({
                 $s: { $nex = { state: 1 }}, 
                 $m: { $gt: { amount: 1000 }}
             }
-            run: function(s) { 
-                s.state = 'denied';
-                console.log('denied'); 
-            }
+            run: deny
         },
         r2: {
             whenAll: {
-                $s: { $nex = { state: 1 }}, 
+                $s: { $nex: { state: 1 }}, 
                 $m: { $lte: { amount: 1000 }}
             }
-            run: function(s) { 
-                s.state = 'pending'; 
-            }
+            run: requestApproval
         },
         r3: {
             whenAll: {
-                $s: { state = 'pending' },
+                $s: { state: 'pending' },
                 $m: { subject: 'approved' } 
             },
-            run: function(s) { 
-                s.state = 'approved';
-                console.log('approved'); 
-            }
+            run: approve
         },
         r4: {
             whenAll: {
-                $s: { state = 'pending' },
-                $m: { subject: 'denied' } 
+                $s: { state: 'pending' },
+                m$any: {
+                    m: { subject: 'denied' },
+                    t: { $t: 'timeout' }
+                } 
             },
-            run: function(s) { 
-                s.state = 'denied';
-                console.log('denied'); 
-            }
+            run: deny
         }
     }
 });

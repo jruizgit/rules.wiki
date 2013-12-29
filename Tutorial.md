@@ -108,6 +108,11 @@ d.run({
             },
             deny: {
                 whenAny: {
+                    m: { subject: 'denied' }
+                    s$all: {
+                        $s: { $gte: { i: 3 } },
+                        m: { $t: 'timeout' } 
+                    }
                 },
                 run: denied,
                 to: 'denied'

@@ -1,4 +1,4 @@
-## Ruleset
+### Ruleset
 ```javascript
 var d = require('durable');
 d.run({
@@ -14,9 +14,7 @@ d.run({
     }
 });   
 ```
-## Actions
-
-## Timers
+### Timers
 ```javascript
 var d = require('durable');
 d.run({
@@ -36,7 +34,8 @@ d.run({
     }
 });   
 ```
-## Inference
+### Actions
+### Inference
 
 ```javascript
 var d = require('durable');
@@ -76,3 +75,4 @@ d.run({
     }
 });
 ```
+### Statechart

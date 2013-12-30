@@ -79,7 +79,7 @@ d.run({
 ```javascript
 var d = require('durable');
 d.run({
-        approve$state: {
+    approve$state: {
         input: {
             deny: {
                 when: { $gt: { amount: 1000 } },

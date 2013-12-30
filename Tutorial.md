@@ -59,7 +59,7 @@ d.run({
         r3: {
             whenAll: {
                 $s: { state: 'pending' },
-                $m: { subject: 'approved' } 
+                $m: { subject: 'approve' } 
             },
             run: function(s) { console.log('approved'); }
         },
@@ -67,7 +67,7 @@ d.run({
             whenAll: {
                 $s: { state: 'pending' },
                 m$any: {
-                    m: { subject: 'denied' },
+                    m: { subject: 'deny' },
                     t: { $t: 'timeout' }
                 } 
             },

@@ -2,7 +2,7 @@
 ```javascript
 var d = require('durable');
 d.run({
-    approval: {
+    approve: {
         r1: {
             when: { $gt: { amount: 1000 } },
             run: function(s) { console.log('denied'); }
@@ -18,7 +18,7 @@ d.run({
 ```javascript
 var d = require('durable');
 d.run({
-    approval: {
+    approve: {
         r1: {
             when: { $gt: { amount: 1000 } },
             run: function(s) { console.log('denied'); }
@@ -40,7 +40,7 @@ d.run({
 ```javascript
 var d = require('durable');
 d.run({
-    approval: {
+    approve: {
         r1: {
             whenAll: {
                 $s: { $nex: { state: 1 } }, 
@@ -79,11 +79,11 @@ d.run({
 ```javascript
 var d = require('durable');
 d.run({
-    approval$state: {
+        approve$state: {
         input: {
             deny: {
                 when: { $gt: { amount: 1000 } },
-                run: denied,
+                run: deny,
                 to: 'denied'
             },
             request: {
@@ -103,18 +103,18 @@ d.run({
             },
             approve: {
                 when: { subject: 'approve' },
-                run: approved,
+                run: approve,
                 to: 'approved'
             },
             deny: {
                 whenAny: {
-                    m: { subject: 'denied' }
+                    $m: { subject: 'deny' },
                     s$all: {
                         $s: { $gte: { i: 3 } },
-                        m: { $t: 'timeout' } 
+                        $m: { $t: 'timeout' }
                     }
                 },
-                run: denied,
+                run: deny,
                 to: 'denied'
             }
         },

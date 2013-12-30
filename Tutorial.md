@@ -43,14 +43,14 @@ d.run({
             whenAll: {
                 $s: { $nex: { state: 1 } }, 
                 $m: { $gt: { amount: 1000 } }
-            }
+            },
             run: function(s) { console.log('denied'); }
         },
         r2: {
             whenAll: {
                 $s: { $nex: { state: 1 } }, 
                 $m: { $lte: { amount: 1000 } }
-            }
+            },
             run: function(s) { 
                 s.state = 'pending';
                 console.log('request approval');  

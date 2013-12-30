@@ -30,7 +30,7 @@ d.run({
         r3: {
             when: { $t: 'timeout' },
             run: function(s) { console.log('timed out'); }
-        },
+        }
     }
 });   
 ```

@@ -1,5 +1,14 @@
-
 ### Table of contents
+* [Introduction](concepts#introduction)
+* [Data Model](concepts#data-model)
+* [Rules](concepts#rules)
+  * [Assertions]
+  * [Algebra]
+* [Statechart](concepts#statechart)
+* [Flowchart](concepts#flowchart) 
+* [Parallel](concepts#parallel)
+* [Timers](concepts#timers)
+* [Scale](concepts#scale)
 
 ### Introduction
 1. Rules are the basic building blocks of the system. 

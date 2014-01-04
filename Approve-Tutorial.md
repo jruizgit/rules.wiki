@@ -1,3 +1,9 @@
+#### Table of contents
+* [Ruleset](Approve-Tutorial#Ruleset)
+* [Timers](Approve-Tutorial#Timers)
+* [Inference](Approve-Tutorial#Inference)
+* [Statechart](Approve-Tutorial#Statechart)
+* [Actions](Approve-Tutorial#Actions)
 ### Ruleset
 ```javascript
 var d = require('durable');

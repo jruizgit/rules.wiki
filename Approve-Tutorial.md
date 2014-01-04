@@ -4,6 +4,7 @@
 * [Inference](Approve-Tutorial#Inference)
 * [Statechart](Approve-Tutorial#Statechart)
 * [Actions](Approve-Tutorial#Actions)  
+
 ### Ruleset
 ```javascript
 var d = require('durable');
@@ -21,6 +22,7 @@ d.run({
 });   
 ```
 [top](approve-tutorial#table-of-contents)  
+
 ### Timers
 ```javascript
 var d = require('durable');
@@ -42,6 +44,7 @@ d.run({
 });   
 ```
 [top](approve-tutorial#table-of-contents)  
+
 ### Inference
 ```javascript
 var d = require('durable');
@@ -85,6 +88,7 @@ d.run({
 });
 ```
 [top](approve-tutorial#table-of-contents)  
+
 ### Statechart
 ```javascript
 var d = require('durable');
@@ -136,6 +140,7 @@ d.run({
 });
 ```
 [top](approve-tutorial#table-of-contents)  
+
 ### Actions
 ```javascript
 function deny (s, complete) {

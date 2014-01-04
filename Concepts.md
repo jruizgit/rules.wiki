@@ -2,8 +2,8 @@
 * [Introduction](concepts#introduction)
 * [Data Model](concepts#data-model)
 * [Rules](concepts#rules)
-  * [Assertions]
-  * [Algebra]
+  * [Assertions](concepts#assertions)
+  * [Event Algebra](concepts#event-algebra)
 * [Statechart](concepts#statechart)
 * [Flowchart](concepts#flowchart) 
 * [Parallel](concepts#parallel)

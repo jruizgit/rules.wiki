@@ -6,18 +6,14 @@
   * [Event Algebra](concepts#event-algebra)
   * [Actions](concepts#actions)
 * [Statechart](concepts#statechart)
-  * [Structure](concepts#statechart-structure)
-  * [Triggers](concepts#triggers)
-  * [Actions](concepts#statechart-actions) 
+* [Nested Statechart](concepts#nested-statechart)
 * [Flowchart](concepts#flowchart) 
-  * [Structure](concepts#flowchart-structure)
-  * [Actions](concepts#flowchart-actions)
-  * [Conditions](concepts#conditions)
 * [Parallel](concepts#parallel)
 * [Timers](concepts#timers)
 * [Scale](concepts#scale)
   * [Compute](concepts#compute)
   * [Partitioning](concepts#partitioning)
+* 
 
 ### Introduction
 1. Rules are the basic building blocks of the system. 
@@ -29,31 +25,55 @@
 7. Forward chaining (a modification of the RETE algorithm) is used to enable rule inference. 
 8. To scale the system out, redis is used as a memory cache to keep the join state.
 9. More complex constructs such as state machines and flow charts are transformed into rulesets.
+[top](Concepts#table-of-contents)  
 
 ### Data Model
+[top](Concepts#table-of-contents)  
+
 ### Rules
+[top](Concepts#table-of-contents)  
+
 #### Assertions
+$and, $or 
+$gt, $lt, $eq, $lte, $gte  
+$ex, $nex  
+[top](Concepts#table-of-contents)  
+
 #### Event Algebra
+[top](Concepts#table-of-contents)  
+
 #### Actions
+[top](Concepts#table-of-contents)  
+
 ### Statechart
-#### Structure
-#### Nested states
+[top](Concepts#table-of-contents)  
+
+### Nested Statechart
+[top](Concepts#table-of-contents)  
+
 ### Flowchart
-#### Structure
+[top](Concepts#table-of-contents)  
+
 ### Parallel
+[top](Concepts#table-of-contents)  
+
 ### Timers
+[top](Concepts#table-of-contents)  
+
 ### Scale
 #### Compute
+[top](Concepts#table-of-contents)  
+
 #### Partitioning
+[top](Concepts#table-of-contents)  
+
 ### Benchmark
+[top](Concepts#table-of-contents)  
 
 # Topics
 Data Model
 Events and user state
 Assert events and user state
-$and, $or 
-$gt, $lt, $eq, $lte, $gte
-$ex, $nex
 Algebra
 $all, $any
 Ruleset

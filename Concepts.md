@@ -24,7 +24,8 @@ Durable rules is based on the json type system through and through: it exposes a
 
 Node.js is the program hosting environment and Redis is used to store the user as well as inference state. The single thread execution model of both systems allows optimal resource utilization. Scale out is achieved by simply adding Node processes and Redis servers.
 
-Durable Rules provides a management web interface based on svg and driven by d3.js. The user interface provides visualization of program structure as well as state overlays. This enables the analysis of code execution sequences, provides an intuitive set of actions for testing and repairing program instances.
+Durable Rules provides a management web interface based on svg and driven by d3.js. The user interface provides visualization of program structure as well as state overlays. This enables the analysis of code execution sequences, provides an intuitive set of actions for testing and repairing program instances.  
+
 [top](Concepts#table-of-contents)  
 
 ### Data Model

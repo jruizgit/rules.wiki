@@ -13,7 +13,7 @@
 * [Scale](concepts#scale)
   * [Compute](concepts#compute)
   * [Partitioning](concepts#partitioning)
-* 
+* [Benchmark](concepts#benchmark)  
 
 ### Introduction
 1. Rules are the basic building blocks of the system. 
@@ -33,13 +33,16 @@
 ### Rules
 [top](Concepts#table-of-contents)  
 
-#### Assertions
+#### Assertions  
+
 $and, $or 
 $gt, $lt, $eq, $lte, $gte  
 $ex, $nex  
 [top](Concepts#table-of-contents)  
 
-#### Event Algebra
+#### Event Algebra  
+
+$all, $any
 [top](Concepts#table-of-contents)  
 
 #### Actions
@@ -70,21 +73,3 @@ $ex, $nex
 ### Benchmark
 [top](Concepts#table-of-contents)  
 
-# Topics
-Data Model
-Events and user state
-Assert events and user state
-Algebra
-$all, $any
-Ruleset
-Assertions
-Actions
-Inference
-Statechart
-Triggers
-Actions
-Flowchart
-Actions
-Conditions
-Paralel
-Timers

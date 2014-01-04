@@ -1,9 +1,9 @@
-#### Table of contents
-* [Ruleset](Approve-Tutorial#Ruleset)
-* [Timers](Approve-Tutorial#Timers)
-* [Inference](Approve-Tutorial#Inference)
-* [Statechart](Approve-Tutorial#Statechart)
-* [Actions](Approve-Tutorial#Actions)  
+### Table of contents
+* [Ruleset](approve-tutorial#ruleset)
+* [Timers](approve-tutorial#timers)
+* [Inference](approve-tutorial#inference)
+* [Statechart](approve-tutorial#statechart)
+* [Actions](approve-tutorial#actions)  
 
 ### Ruleset
 ```javascript

@@ -4,11 +4,20 @@
 * [Rules](concepts#rules)
   * [Assertions](concepts#assertions)
   * [Event Algebra](concepts#event-algebra)
+  * [Actions](concepts#actions)
 * [Statechart](concepts#statechart)
+  * [Structure](concepts#statechart-structure)
+  * [Triggers](concepts#triggers)
+  * [Actions](concepts#statechart-actions) 
 * [Flowchart](concepts#flowchart) 
+  * [Structure](concepts#flowchart-structure)
+  * [Actions](concepts#flowchart-actions)
+  * [Conditions](concepts#conditions)
 * [Parallel](concepts#parallel)
 * [Timers](concepts#timers)
 * [Scale](concepts#scale)
+  * [Compute](concepts#compute)
+  * [Partitioning](concepts#partitioning)
 
 ### Introduction
 1. Rules are the basic building blocks of the system. 

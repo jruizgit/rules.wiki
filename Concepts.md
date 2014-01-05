@@ -72,9 +72,10 @@ d.run({
 });
 ```
 Below is the tree constructed by Durable Rules when running the ruleset above. 
-* The green nodes are called alpha nodes
-* The blue nodes are the beta nodes
-* The orange nodes represent the actions
+* The green nodes are called alpha nodes. They have one input and multiple output nodes. They represent filters or conditions.
+* The blue nodes are the beta nodes. They have multiple inputs and one output. They are in charge of joining the alpha or other beta nodes.
+* The orange nodes represent the actions. They have multiple inputs and no outputs.  
+
 ![Rete tree](https://raw.github.com/jruizgit/rules/master/rete.jpg)
 
 [top](Concepts#table-of-contents)  

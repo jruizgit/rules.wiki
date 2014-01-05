@@ -51,6 +51,9 @@ $all, $any
 [top](Concepts#table-of-contents)  
 
 #### Forward Chaining
+
+![Rete tree](http://github.com/jruizgit/rules/rete.jpg)
+
 [top](Concepts#table-of-contents)  
 
 ### Statechart

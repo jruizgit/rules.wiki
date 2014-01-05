@@ -81,3 +81,4 @@ $all, $any
 ### Benchmark
 [top](Concepts#table-of-contents)  
 
+![Rete tree](http://www.github.com/jruizgit/rules/rete.jpg)

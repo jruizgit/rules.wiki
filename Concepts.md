@@ -5,6 +5,7 @@
   * [Assertions](concepts#assertions)
   * [Event Algebra](concepts#event-algebra)
   * [Actions](concepts#actions)
+  * [Forward Chaining](concepts#forward-chaining)
 * [Statechart](concepts#statechart)
 * [Nested Statechart](concepts#nested-statechart)
 * [Flowchart](concepts#flowchart) 
@@ -18,11 +19,11 @@
 ### Introduction
 Durable rules is designed for coordinating real time events with long lasting program state. This is a very useful pattern to model applications that coordinate interactions with external services or require human intervention.
 
-Rules are the basic building blocks of the system. A rule is composed by an antecedent, which is a set of conditions on events and an action as the consequent. Forward chaining is used to enable inference, which can be described as the repeated application of modus ponens on a set of rules. Statechart and Flowcharts are two different ways of organizing a rule set.
+[Rules](concepts#rules) are the basic building blocks of the system. A rule is composed by an antecedent, which is a set of conditions on events and an action as the consequent. [Forward chaining](concepts#forward-chaining) is used to enable inference, which logically can be described as the repeated application of modus ponens on a set of rules. [Statechart](concepts#statechart) and [Flowchart](concepts#flowchart) are two different ways of organizing a rule set.
 
 Durable rules is based on the json type system through and through: it exposes a REST interface for posting event messages as json objects, it stores the program state in Redis as json objects and rule sets are defined as a json objects. The result is a simple, intuitive and consistent meta-linguistic abstraction as well as optimal system performance because resources are not wasted in type system mappings. 
 
-Node.js is the program hosting environment and Redis is used to store the user as well as inference state. The single thread execution model of both systems allows optimal resource utilization. Scale out is achieved by simply adding Node processes and Redis servers.
+Node.js is the program hosting environment and Redis is used to store the user as well as inference state. The single thread execution model of both systems allows optimal resource utilization. [Scale out](concepts#scale) is achieved by simply adding Node processes and Redis servers.
 
 Durable Rules provides a management web interface based on svg and driven by d3.js. The user interface provides visualization of program structure as well as state overlays. This enables the analysis of code execution sequences, provides an intuitive set of actions for testing and repairing program instances.  
 
@@ -47,6 +48,9 @@ $all, $any
 [top](Concepts#table-of-contents)  
 
 #### Actions
+[top](Concepts#table-of-contents)  
+
+#### Forward Chaining
 [top](Concepts#table-of-contents)  
 
 ### Statechart

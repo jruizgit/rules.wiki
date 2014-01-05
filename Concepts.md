@@ -52,7 +52,7 @@ $all, $any
 
 #### Forward Chaining
 
-![Rete tree](http://github.com/jruizgit/rules/rete.jpg)
+![Rete tree](https://raw.github.com/jruizgit/rules/master/rete.jpg)
 
 [top](Concepts#table-of-contents)  
 
@@ -81,4 +81,3 @@ $all, $any
 ### Benchmark
 [top](Concepts#table-of-contents)  
 
-![Rete tree](https://www.github.com/jruizgit/rules/rete.jpg)

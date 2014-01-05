@@ -50,8 +50,31 @@ $all, $any
 #### Actions
 [top](Concepts#table-of-contents)  
 
-#### Forward Chaining
+#### Forward Chaining  
 
+Consider the following ruleset:
+```javascript
+var d = require('durable');
+d.run({
+    approve: {
+        r1: {
+            when: { $lt: { amount: 1000 } },
+            run: function(s) { s.status = 'pending' }
+        },
+        r2: {
+            whenAll: {
+                $m: { subject: 'approved' },
+                $s: { status: 'pending' } 
+            },
+            run: function(s) { console.log('approved'); }
+        }
+    }
+});
+```
+Below is the tree constructed by Durable Rules when running the ruleset above. 
+* The green nodes are called alpha nodes
+* The blue nodes are the beta nodes
+* The orange nodes represent the actions
 ![Rete tree](https://raw.github.com/jruizgit/rules/master/rete.jpg)
 
 [top](Concepts#table-of-contents)  

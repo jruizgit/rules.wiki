@@ -72,9 +72,9 @@ d.run({
 });
 ```
 Below is the tree constructed by Durable Rules when running the ruleset above. 
-* The solid white nodes are called alpha. They have one input and multiple output nodes. They represent filters or conditions.
-* The dashed node is called beta. It has multiple inputs and one output. It represents a join of conditions.
-* The square nodes are actions. They are the tree leafs. Multiple beta nodes can point to a single action.  
+* The solid circles are called alpha nodes. Alpha nodes have one parent and multiple child nodes. They represent filters or conditions.
+* The dashed circle is called beta node. All beta nodes have multiple parents and one child node. They represent joins of conditions.
+* The squares are called action nodes. They are the tree leafs and can have multiple parents.
 
 ![Rete tree](https://raw.github.com/jruizgit/rules/master/rete.jpg)  
 

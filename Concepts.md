@@ -72,12 +72,38 @@ d.run({
 });
 ```
 Below is the tree constructed by Durable Rules when running the ruleset above. 
-* The green nodes are called alpha nodes. They have one input and multiple output nodes. They represent filters or conditions.
-* The blue nodes are the beta nodes. They have multiple inputs and one output. They are in charge of joining the alpha or other beta nodes.
-* The orange nodes represent the actions. They have multiple inputs and no outputs.  
+* The solid white nodes are called alpha. They have one input and multiple output nodes. They represent filters or conditions.
+* The dashed node is called beta. It has multiple inputs and one output. It represents a join of conditions. 
+* The grey nodes are actions. They are the tree leafs. Multiple beta nodes can point to a single action.   
+![Rete tree](https://raw.github.com/jruizgit/rules/master/rete.jpg)  
 
-![Rete tree](https://raw.github.com/jruizgit/rules/master/rete.jpg)
-
+1. Let's start by posting the following message:
+```javascript
+http://www.durablejs.org/examples/simple/1
+{
+    id: 1,
+    amount: 500
+}
+```
+2. The request comes through the post handler and the message is run through the ruleset's Rete tree. 
+3. The message is first pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
+3. The message meets the condition `$m.amount < 1000`, so it is pushed to the action node. 
+4. Now an action is added to the action queue of the ruleset. The response is sent to back to the user at this point.
+5. The action is picked up by the background dispatcher loop:
+  a. The action is dequeued
+  b. The action is executed
+  c. The new state is asserted and identified as `type = $s`
+6. The state meets the condition `s.status = 'pending'`
+7. The beta node remembers now its left side is true
+8. Now let's post the message:
+```javascript
+http://www.durablejs.org/examples/simple/1
+{
+    id: 2,
+    subject: 'approved'
+}
+```
+ 
 [top](Concepts#table-of-contents)  
 
 ### Statechart

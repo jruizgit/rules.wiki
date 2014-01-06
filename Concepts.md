@@ -85,17 +85,16 @@ http://www.durablejs.org/examples/simple/1
     amount: 500
 }
 ```
-2. The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree. 
-3. The message is first pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
-4. The message meets the condition `$m.amount < 1000`, so it is pushed to the action node. 
-5. Now an action is added to the action queue of the ruleset. The response is sent to back to the user at this point.
-5. The action is picked up by the background dispatcher loop:  
- a. The action is dequeued and executed.
- b. During the action execution the state will be changed `s.status = 'pending'`.
- c. The new state is pushed to the alpha node `type = $s`, which pushes the state the the next alpha node.  
-6. The state meets the condition `s.status = 'pending'`, so it is pushed to the beta node.
-7. The 'all' join in the beta node is not complete yet. The left side is remembered.
-8. Now let's post the message:
+ 1.1 The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree. 
+ 1.2 The message is first pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
+ 1.3 The message meets the condition `$m.amount < 1000`, so it is pushed to the action node. 
+ 1.4 Now an action is added to the action queue of the ruleset. The response is sent to back to the user at this point.
+2. The action is picked up by the background dispatcher loop:  
+ 2.1 The action is dequeued and executed. During the action execution the state will be changed `s.status = 'pending'`.
+ 2.2 The new state is pushed to the alpha node `type = $s`, which pushes the state the the next alpha node.  
+ 2.3 The state meets the condition `s.status = 'pending'`, so it is pushed to the beta node.
+ 2.4 The 'all' join in the beta node is not complete yet. The left side is remembered.
+3. Now let's post the message:
 ```javascript
 http://www.durablejs.org/examples/simple/1
 {
@@ -103,11 +102,11 @@ http://www.durablejs.org/examples/simple/1
     subject: 'approved'
 }
 ```
-9. The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree.
-10. The message is pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
-11. The message meets the condition `$m.subject = 'approved'` and is pushed to the beta node.
-12. The 'all' join is now satisfied so the message is pushed to the action node.
-13. Now an action is added to the action queue of the ruleset. The response is sent to back to the user at this point.
+ 3.1 The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree.
+ 3.2 The message is pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
+ 3.3 The message meets the condition `$m.subject = 'approved'` and is pushed to the beta node.
+ 3.4 The 'all' join is now satisfied so the message is pushed to the action node.
+ 3.5 Now an action is added to the action queue of the ruleset. The response is sent to back to the user at this point.
 
 [top](Concepts#table-of-contents)  
 

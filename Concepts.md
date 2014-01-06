@@ -85,18 +85,18 @@ http://www.durablejs.org/examples/simple/1
     amount: 500
 }
 ```
- a. The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree. 
- b. The message is first pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
- c. The message meets the condition `$m.amount < 1000`, so it is pushed to the action node. 
- d. Now an action is added to the action queue of the ruleset. 
- e. The message is stored in the ruleset message hashset. The response is sent to back to the user at this point.
+ 1. The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree. 
+ 2. The message is first pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
+ 3. The message meets the condition `$m.amount < 1000`, so it is pushed to the action node. 
+ 4. Now an action is added to the action queue of the ruleset. 
+ 5. The message is stored in the ruleset message hashset. The response is sent to back to the user at this point.
 2. The action is picked up by the background dispatch loop:  
- a. The action is dequeued and executed. During the action execution the state will be changed `s.status = 'pending'`.
- b. The new state is pushed to the alpha node `type = $s`, which pushes the state the the next alpha node.  
- c. The state meets the condition `s.status = 'pending'`, so it is pushed to the beta node.
- d. The 'all' join in the beta node is not complete yet. The left side is remembered.
- e. The message that triggered the action is removed from the ruleset message hashset.
- f. The new state is stored in the ruleset state hashset.
+ 1. The action is dequeued and executed. During the action execution the state will be changed `s.status = 'pending'`.
+ 2. The new state is pushed to the alpha node `type = $s`, which pushes the state the the next alpha node.  
+ 3. The state meets the condition `s.status = 'pending'`, so it is pushed to the beta node.
+ 4. The 'all' join in the beta node is not complete yet. The left side is remembered.
+ 5. The message that triggered the action is removed from the ruleset message hashset.
+ 6. The new state is stored in the ruleset state hashset.
 3. Now let's post the message:
 ```javascript
 http://www.durablejs.org/examples/simple/1
@@ -105,16 +105,16 @@ http://www.durablejs.org/examples/simple/1
     subject: 'approved'
 }
 ```
- a. The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree.
- b. The message is pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
- c. The message meets the condition `$m.subject = 'approved'` and is pushed to the beta node.
- d. The 'all' join is now satisfied so the message is pushed to the action node.
- e. Now an action is added to the action queue of the ruleset. 
- f. The message is stored in the ruleset message hashset. The response is sent to back to the user at this point.
+ 1. The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree.
+ 2. The message is pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
+ 3. The message meets the condition `$m.subject = 'approved'` and is pushed to the beta node.
+ 4. The 'all' join is now satisfied so the message is pushed to the action node.
+ 5. Now an action is added to the action queue of the ruleset. 
+ 6. The message is stored in the ruleset message hashset. The response is sent to back to the user at this point.
 4. The action is picked up by the background dispatch loop.
- a. The all join state is deleted.
- b. The action is dequeued and dispatched. 
- c. The message that triggered the action is removed from the ruleset hashset. 
+ 1. The all join state is deleted.
+ 2. The action is dequeued and dispatched. 
+ 3. The message that triggered the action is removed from the ruleset hashset. 
 
 [top](Concepts#table-of-contents)  
 

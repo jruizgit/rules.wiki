@@ -85,10 +85,10 @@ http://www.durablejs.org/examples/simple/1
     amount: 500
 }
 ```
- 1.1. The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree. 
- 1.2. The message is first pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
- 1.3. The message meets the condition `$m.amount < 1000`, so it is pushed to the action node. 
- 1.4. Now an action is added to the action queue of the ruleset. The response is sent to back to the user at this point.
+ 1. The request comes through the Node.js post handler and the message is run through the ruleset's Rete tree. 
+ 2. The message is first pushed to the alpha node `type = '$m'`, which pushes the message to the next alpha node.
+ 3. The message meets the condition `$m.amount < 1000`, so it is pushed to the action node. 
+ 4. Now an action is added to the action queue of the ruleset. The response is sent to back to the user at this point.
 2. The action is picked up by the background dispatcher loop:  
  2.1 The action is dequeued and executed. During the action execution the state will be changed `s.status = 'pending'`.
  2.2 The new state is pushed to the alpha node `type = $s`, which pushes the state the the next alpha node.  

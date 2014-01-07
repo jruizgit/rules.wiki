@@ -42,6 +42,28 @@ A ruleset contains a set of named rules.
 Each rule consists of:  
 Antecedent: which is an expression.  
 Consequent: which is typically a function, but can also be a set of child rulesets.  
+```javascript
+var d = require('durable');
+d.run({
+    aruleset: {
+        rule1: {
+            when: { $and: [
+                { subject: 'approve' },
+                { $gt: { amount: 1000 }}
+            ]},
+            run: denied
+
+        },
+        rule2: {
+            when: { $and: [
+                { subject: 'approve' },
+                { $lte: { amount: 1000 }}
+            ]},
+            run: requestApproval
+        }
+    }
+});
+```
 [top](Concepts#table-of-contents)  
 
 #### Statechart

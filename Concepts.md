@@ -1,5 +1,5 @@
 ### Table of contents
-******
+------
 * [Introduction](concepts#introduction)
 * [Abstraction](concepts#abstraction)
   * [Rules](concepts#rules)

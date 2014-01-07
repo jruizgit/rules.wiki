@@ -1,27 +1,28 @@
 ### Table of contents
 * [Introduction](concepts#introduction)
-* [Data Model](concepts#data-model)
-* [Rules](concepts#rules)
-  * [Assertions](concepts#assertions)
+* [Abstraction](concepts#abstraction)
+  * [Rules](concepts#rules)
+  * [Statechart](concepts#statechart)
+  * [Flowchart](concepts#flowchart) 
+  * [Expressions](concepts#expression)
   * [Event Algebra](concepts#event-algebra)
   * [Actions](concepts#actions)
-  * [Forward Chaining](concepts#forward-chaining)
-* [Statechart](concepts#statechart)
-* [Nested Statechart](concepts#nested-statechart)
-* [Flowchart](concepts#flowchart) 
-* [Parallel](concepts#parallel)
-* [Timers](concepts#timers)
-* [Scale](concepts#scale)
-  * [Compute](concepts#compute)
-  * [Partitioning](concepts#partitioning)
-* [Benchmark](concepts#benchmark)  
+  * [Parallel](concepts#parallel)
+* [Event Sources](concepts#event-sources)
+  * [Messages](concepts#messages)
+  * [Timers](concepts#timers)
+* [Advanced Topics](concepts#advanced-topics)
+  * [Inference](concepts#inference)
+  * [Consistency](concepts#consistency)
+  * [Scale](concepts#scale)
+  * [Benchmark](concepts#benchmark)  
 
 ### Introduction
-Durable rules is designed for coordinating real time events with long lasting program state. This is a very useful pattern to model applications that coordinate interactions with external services or require human intervention.
+Durable rules is designed for coordinating real time event streams with long running program state. This is a very useful pattern to model applications that coordinate interactions with external services or require human intervention.
 
-[Rules](concepts#rules) are the basic building blocks of the system. A rule is composed by an antecedent, which is a set of conditions on events and an action as the consequent. [Forward chaining](concepts#forward-chaining) is used to enable inference, which logically can be described as the repeated application of modus ponens on a set of rules. [Statechart](concepts#statechart) and [Flowchart](concepts#flowchart) are two different ways of organizing a rule set.
+[Rules](concepts#rules) are the basic building blocks of the system. An [inference](concepts#inference) algorithm enables ultra fast event evaluation. More complex coordinations such as [Statechart](concepts#statechart) and [Flowchart](concepts#flowchart) are two different ways of organizing a rule set.
 
-Durable rules is based on the json type system through and through: it exposes a REST interface for posting event messages as json objects, it stores the program state in Redis as json objects and rule sets are defined as a json objects. The result is a simple, intuitive and consistent meta-linguistic abstraction as well as optimal system performance because resources are not wasted in type system mappings. 
+Durable rules is based on the JSON type system through and through: a REST interface is exposed for posting event messages as JSON objects, program state is stored in Redis as a JSON object and rulesets are defined as a JSON objects. The result is a simple, intuitive and consistent meta-linguistic abstraction as well as optimal system performance because resources are not wasted in type system mappings. 
 
 Node.js is the program hosting environment and Redis is used to store the user as well as inference state. The single thread execution model of both systems allows optimal resource utilization. [Scale out](concepts#scale) is achieved by simply adding Node processes and Redis servers.
 
@@ -29,13 +30,19 @@ Durable Rules provides a management web interface based on svg and driven by d3.
 
 [top](Concepts#table-of-contents)  
 
-### Data Model
+### Abstraction
 [top](Concepts#table-of-contents)  
 
-### Rules
+#### Rules
 [top](Concepts#table-of-contents)  
 
-#### Assertions  
+#### Statechart
+[top](Concepts#table-of-contents)  
+
+#### Flowchart
+[top](Concepts#table-of-contents)  
+
+#### Expressions  
 
 $and, $or 
 $gt, $lt, $eq, $lte, $gte  
@@ -50,7 +57,22 @@ $all, $any
 #### Actions
 [top](Concepts#table-of-contents)  
 
-#### Forward Chaining  
+#### Parallel
+[top](Concepts#table-of-contents)  
+
+### Event Sources
+[top](Concepts#table-of-contents)  
+
+#### Messages
+[top](Concepts#table-of-contents)  
+
+#### Timers
+[top](Concepts#table-of-contents)  
+
+### Advanced Topics
+[top](Concepts#table-of-contents)  
+
+#### Inference  
 
 Consider the following ruleset:
 ```javascript
@@ -119,28 +141,12 @@ http://www.durablejs.org/examples/simple/1
 
 [top](Concepts#table-of-contents)  
 
-### Statechart
+#### Consistency
 [top](Concepts#table-of-contents)  
 
-### Nested Statechart
+#### Scale
 [top](Concepts#table-of-contents)  
 
-### Flowchart
-[top](Concepts#table-of-contents)  
-
-### Parallel
-[top](Concepts#table-of-contents)  
-
-### Timers
-[top](Concepts#table-of-contents)  
-
-### Scale
-#### Compute
-[top](Concepts#table-of-contents)  
-
-#### Partitioning
-[top](Concepts#table-of-contents)  
-
-### Benchmark
+#### Benchmark
 [top](Concepts#table-of-contents)  
 

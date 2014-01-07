@@ -42,6 +42,7 @@ Durable Rules provides a management web interface based on svg and driven by d3.
 * Each rule consists of  
   * Antecedent (when): which is an expression.  
   * Consequent (run): which is typically a function, but can also be a set of child rulesets.  
+
 ```javascript
 var d = require('durable');
 d.run({

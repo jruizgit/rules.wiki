@@ -1,4 +1,5 @@
 ### Table of contents
+--------
 * [Introduction](concepts#introduction)
 * [Abstraction](concepts#abstraction)
   * [Rules](concepts#rules)
@@ -18,6 +19,7 @@
   * [Benchmark](concepts#benchmark)  
 
 ### Introduction
+------
 Durable rules is designed for coordinating real time event streams with long running program state. This is a very useful pattern to model applications that coordinate interactions with external services or require human intervention.
 
 [Rules](concepts#rules) are the basic building blocks of the system. An [inference](concepts#inference) algorithm enables ultra fast event evaluation. More complex coordinations such as [Statechart](concepts#statechart) and [Flowchart](concepts#flowchart) are two different ways of organizing a rule set.
@@ -31,6 +33,7 @@ Durable Rules provides a management web interface based on svg and driven by d3.
 [top](Concepts#table-of-contents)  
 
 ### Abstraction
+-----
 [top](Concepts#table-of-contents)  
 
 #### Rules
@@ -61,6 +64,7 @@ $all, $any
 [top](Concepts#table-of-contents)  
 
 ### Event Sources
+------
 [top](Concepts#table-of-contents)  
 
 #### Messages
@@ -70,6 +74,7 @@ $all, $any
 [top](Concepts#table-of-contents)  
 
 ### Advanced Topics
+-------
 [top](Concepts#table-of-contents)  
 
 #### Inference  

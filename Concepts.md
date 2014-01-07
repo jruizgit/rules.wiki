@@ -37,11 +37,11 @@ Durable Rules provides a management web interface based on svg and driven by d3.
 [top](Concepts#table-of-contents)  
 
 #### Rules
-A ruleset has a name.  
-A ruleset contains a set of named rules.  
-Each rule consists of:  
-Antecedent: which is an expression.  
-Consequent: which is typically a function, but can also be a set of child rulesets.  
+* A ruleset has a name.  
+* A ruleset contains a set of named rules.  
+* Each rule consists of  
+  * Antecedent (when): which is an expression.  
+  * Consequent (run): which is typically a function, but can also be a set of child rulesets.  
 ```javascript
 var d = require('durable');
 d.run({
@@ -51,15 +51,14 @@ d.run({
                 { subject: 'approve' },
                 { $gt: { amount: 1000 }}
             ]},
-            run: denied
-
+            run: function(s) { }
         },
         rule2: {
             when: { $and: [
                 { subject: 'approve' },
                 { $lte: { amount: 1000 }}
             ]},
-            run: requestApproval
+            run: function(s) { }
         }
     }
 });

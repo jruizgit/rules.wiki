@@ -45,29 +45,27 @@ Consequent: which is typically a function, but can also be a set of child rulese
 [top](Concepts#table-of-contents)  
 
 #### Statechart
-A statechart has a name postfixed by `$state`.
-A statechart contains a set of named states.
-Each state contains a set of named transitions.
-A state can also contain a child statechart, which name is postfixed by `$state`
-Each transition consists of:
-Trigger: which is an expression.
+A statechart has a name postfixed by `$state`.  
+A statechart contains a set of named states.  
+Each state contains a set of named transitions.  
+A state can also contain a child statechart, which name is postfixed by `$state`.  
+Each transition consists of:  
+Trigger: which is an expression.  
 Action: which is typically a function, but can also be a set of child rulesets.  
-Destination: which the state to transition to.
+Destination: which the state to transition to.  
 [top](Concepts#table-of-contents)  
 
 #### Flowchart
-A flowchart has a name postfixed by `$flow`.
-A flowchart contains a set of named stages.
-Each stage consists of:
-Action: which is typically a function, but can also be a set of child rulesets.
-A set of conditions arranged as a set of:
-Condition Name: is the stage to go to if the condition is met.
-Condition: which is an expression.
+A flowchart has a name postfixed by `$flow`.  
+A flowchart contains a set of named stages.  
+Each stage consists of:  
+Action: which is typically a function, but can also be a set of child rulesets.  
+A set of conditions arranged as a set of:  
+Condition Name: is the stage to go to if the condition is met.  
+Condition: which is an expression.  
 [top](Concepts#table-of-contents)  
 
 #### Expressions  
-
-Logical 
 $and: []  
 $or: []  
 $gt: { name: number }  
@@ -82,7 +80,8 @@ $nex
 
 #### Event Algebra  
 
-$all, $any
+$all  
+$any  
 [top](Concepts#table-of-contents)  
 
 #### Actions

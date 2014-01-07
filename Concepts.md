@@ -22,7 +22,7 @@
 ------
 Durable rules is designed for coordinating real time event streams with long running program state. This is a very useful pattern to model applications that coordinate interactions with external services or require human intervention.
 
-[Rules](concepts#rules) are the basic building blocks of the system. An [inference](concepts#inference) algorithm enables ultra fast event evaluation. More complex coordinations such as [Statechart](concepts#statechart) and [Flowchart](concepts#flowchart) are two different ways of organizing a rule set.
+[Rules](concepts#rules) are the basic building blocks of the system. Rules define actions for event patterns. Event patterns can be defined with a rich expression abstraction. An [inference](concepts#inference) algorithm enables ultra fast event pattern evaluation. More complex coordinations such as [Statechart](concepts#statechart) and [Flowchart](concepts#flowchart) are just different ways of organizing a rule set.
 
 Durable rules is based on the JSON type system through and through: a REST interface is exposed for posting event messages as JSON objects, program state is stored in Redis as a JSON object and rulesets are defined as a JSON objects. The result is a simple, intuitive and consistent meta-linguistic abstraction as well as optimal system performance because resources are not wasted in type system mappings. 
 
@@ -37,19 +37,47 @@ Durable Rules provides a management web interface based on svg and driven by d3.
 [top](Concepts#table-of-contents)  
 
 #### Rules
+A ruleset has a name.  
+A ruleset contains a set of named rules.  
+Each rule consists of:  
+Antecedent: which is an expression.  
+Consequent: which is typically a function, but can also be a set of child rulesets.  
 [top](Concepts#table-of-contents)  
 
 #### Statechart
+A statechart has a name postfixed by `$state`.
+A statechart contains a set of named states.
+Each state contains a set of named transitions.
+A state can also contain a child statechart, which name is postfixed by `$state`
+Each transition consists of:
+Trigger: which is an expression.
+Action: which is typically a function, but can also be a set of child rulesets.  
+Destination: which the state to transition to.
 [top](Concepts#table-of-contents)  
 
 #### Flowchart
+A flowchart has a name postfixed by `$flow`.
+A flowchart contains a set of named stages.
+Each stage consists of:
+Action: which is typically a function, but can also be a set of child rulesets.
+A set of conditions arranged as a set of:
+Condition Name: is the stage to go to if the condition is met.
+Condition: which is an expression.
 [top](Concepts#table-of-contents)  
 
 #### Expressions  
 
-$and, $or 
-$gt, $lt, $eq, $lte, $gte  
-$ex, $nex  
+Logical 
+$and: []  
+$or: []  
+$gt: { name: number }  
+$lt: { name: number }  
+$eq: { name: number }  
+$neq: { name: number }  
+$lte:  { name: number }  
+$gte: { name: number }    
+$ex: { name: 1 }  
+$nex  
 [top](Concepts#table-of-contents)  
 
 #### Event Algebra  

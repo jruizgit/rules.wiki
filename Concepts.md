@@ -78,7 +78,6 @@ Destination: which the state to transition to.
 [top](Concepts#table-of-contents)  
 
 ```javascript
-```javascript
 var d = require('durable');
 d.run({
     achart$state: {

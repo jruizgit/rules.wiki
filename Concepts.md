@@ -77,6 +77,42 @@ Action: which is typically a function, but can also be a set of child rulesets.
 Destination: which the state to transition to.  
 [top](Concepts#table-of-contents)  
 
+```javascript
+```javascript
+var d = require('durable');
+d.run({
+    achart$state: {
+        input: {
+            deny: {
+                when: { $gt: { amount: 1000 }},
+                run: function(s) { },
+                to: 'denied'
+            },
+            request: {
+                when: { $lte: { amount: 1000 }},
+                run: function(s) { },
+                to: 'pending'
+            }
+        },
+        pending: {
+            approve: {
+                when: { subject: 'approved' },
+                run: function(s) { },
+                to: 'approved'
+            },
+            deny: {
+                when: { subject: 'denied' },
+                run: function(s) { },
+                to: 'denied'
+            }
+        },
+        denied: {
+        },
+        approved: {
+        }
+    }
+});
+```
 #### Flowchart
 A flowchart has a name postfixed by `$flow`.  
 A flowchart contains a set of named stages.  

@@ -128,34 +128,22 @@ d.run({
     achart$flow: {
         input: {
             to: {
-                request: { $and: [
-                    { subject: 'approve' },
-                    { $lte: { amount: 1000 }}
-                ]},
-                deny: { $and: [
-                    { subject: 'approve' },
-                    { $gt: { amount: 1000 }}
-                ]}
+                request: { $lte: { amount: 1000 },
+                deny: { subject: 'approve' }
             }
         },
         request: {
-            run: requestApproval,
+            run: function(s) { },
             to: {
-                approve: { $s: { status: 'approved'} },
-                deny: { subject: 'denied'},
-                request: {
-                    $any: {
-                        a: { subject: 'approved' },
-                        b: { subject: 'ok'}
-                    }
-                }
+                approve: { subject: 'approved' },
+                deny: { subject: 'denied'}
             }
         },
         approve: {
-            run: approved
+            run: function(s) { }
         },
         deny: {
-            run: denied
+            run: function(s) { }
         }
     },
 });

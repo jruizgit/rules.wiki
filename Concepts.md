@@ -122,6 +122,44 @@ Condition Name: is the stage to go to if the condition is met.
 Condition: which is an expression.  
 [top](Concepts#table-of-contents)  
 
+```javascript
+var d = require('durable');
+d.run({
+    achart$flow: {
+        input: {
+            to: {
+                request: { $and: [
+                    { subject: 'approve' },
+                    { $lte: { amount: 1000 }}
+                ]},
+                deny: { $and: [
+                    { subject: 'approve' },
+                    { $gt: { amount: 1000 }}
+                ]}
+            }
+        },
+        request: {
+            run: requestApproval,
+            to: {
+                approve: { $s: { status: 'approved'} },
+                deny: { subject: 'denied'},
+                request: {
+                    $any: {
+                        a: { subject: 'approved' },
+                        b: { subject: 'ok'}
+                    }
+                }
+            }
+        },
+        approve: {
+            run: approved
+        },
+        deny: {
+            run: denied
+        }
+    },
+});
+```
 #### Expressions  
 $and: []  
 $or: []  

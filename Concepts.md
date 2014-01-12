@@ -298,6 +298,8 @@ Note: If an error happens at any point after #1 (which runs as a single redis sc
 [top](Concepts#table-of-contents)  
 
 #### Scale
+
+![Scale](https://raw.github.com/jruizgit/rules/master/scale.jpg)
 [top](Concepts#table-of-contents)  
 
 #### Benchmark

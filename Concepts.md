@@ -277,16 +277,23 @@ http://www.durablejs.org/examples/simple/1
 
 ![Consistency Statechart](https://raw.github.com/jruizgit/rules/master/state.jpg)
 
-1. Peek Action
-  * Read the lowest score action 
-  * Increase its score by 120 
-2. Execute Action
-  * Deserialize input parameters
-  * Run the action
-  * Propagate side effecting message post or 
-  * If there is any error go back to 1
-3. Assert State
-  *
+1. Peek Action  
+  1. Read the first score lower than `new Date().getTime()` from action hashset. 
+  2. Include corresponding input messages and state.
+  3. Increase the action score by 120.
+2. Execute Action  
+  1. Create input parameters.
+  2. Run action.
+  3. Post output messages and\or fork state   
+3. Assert State  
+  1. Negate input messages  
+  2. Negate initial state  
+  3. Assert new state  
+4. Commit State  
+  1. Store new state  
+  2. Remove Action  
+Note: If an error happens at any point, the process will be restarted
+  
 
 [top](Concepts#table-of-contents)  
 

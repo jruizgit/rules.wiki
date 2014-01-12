@@ -277,6 +277,17 @@ http://www.durablejs.org/examples/simple/1
 
 ![Consistency Statechart](https://raw.github.com/jruizgit/rules/master/state.jpg)
 
+1. Peek Action
+  * Read the lowest score action 
+  * Increase its score by 120 
+2. Execute Action
+  * Deserialize input parameters
+  * Run the action
+  * Propagate side effecting message post or 
+  * If there is any error go back to 1
+3. Assert State
+  *
+
 [top](Concepts#table-of-contents)  
 
 #### Scale

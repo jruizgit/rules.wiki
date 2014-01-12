@@ -114,6 +114,7 @@ d.run({
 });
 ```
 [top](Concepts#table-of-contents)  
+
 #### Flowchart
 Syntactic definition:
 * A flowchart has a name postfixed by `$flow`.  
@@ -123,6 +124,7 @@ Syntactic definition:
   * A set of conditions arranged as a set of:  
     * Condition Name: is the stage to go to if the condition is met.  
     * Condition: which is an expression.  
+
 ```javascript
 var d = require('durable');
 d.run({
@@ -150,6 +152,7 @@ d.run({
 });
 ```
 [top](Concepts#table-of-contents)  
+
 #### Expressions 
 Expressions are used to define the rules antecedent. Each expression is a Json object. An expression is a set of name value pairs defining the names and values properties to match on the target object. The list of supported expression operators:
 

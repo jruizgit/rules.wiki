@@ -178,9 +178,10 @@ Expressions are used to define the rules antecedent. Each expression is a Json o
 
 [top](Concepts#table-of-contents)  
 #### Event Algebra  
-There are two expression operators, which allow for complex coordination of events also known as event algebra.
-$all: {}  
-$any  
+There are two expression operators, which allow for complex coordination of events also known as event algebra. `$all` wait for all events expressed to happen. `$any` wait for any of the events expressed to occur.  
+* $all: { name: expression, name: expression...}  
+* $any: { name: expression, name: expression...}
+
 [top](Concepts#table-of-contents)  
 
 #### Actions

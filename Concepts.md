@@ -278,23 +278,23 @@ http://www.durablejs.org/examples/simple/1
 ![Consistency Statechart](https://raw.github.com/jruizgit/rules/master/state.jpg)
 
 1. Peek Action  
-  1. Read the first score lower than `new Date().getTime()` from action hashset. 
+  1. Read the first score lower than `new Date().getTime()` from ruleset action hashset. 
   2. Include corresponding input messages and state.
   3. Increase the action score by 120.
 2. Execute Action  
   1. Create input parameters.
   2. Run action.
-  3. Post output messages and\or fork state   
+  3. Post output messages and\or fork state.  
 3. Assert State  
-  1. Negate input messages  
-  2. Negate initial state  
-  3. Assert new state  
+  1. Negate input messages.  
+  2. Negate initial state.
+  3. Assert new state.  
 4. Commit State  
-  1. Store new state  
-  2. Remove Action  
-Note: If an error happens at any point, the process will be restarted
-  
+  1. Store new state. 
+  2. Remove action from ruleset action hashset.  
 
+Note: If an error happens at any point after #1 (which runs as a single redis script), the action will be picked up again when its score is less than `new Date().getTime()`. The implication is that all operations,  including the action function, have to be idempotent.
+  
 [top](Concepts#table-of-contents)  
 
 #### Scale

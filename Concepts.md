@@ -178,8 +178,8 @@ Expressions are used to define the rules antecedent. Each expression is a Json o
 
 [top](Concepts#table-of-contents)  
 #### Event Algebra  
-
-$all  
+There are two expression operators, which allow for complex coordination of events also known as event algebra.
+$all: {}  
 $any  
 [top](Concepts#table-of-contents)  
 

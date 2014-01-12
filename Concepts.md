@@ -257,6 +257,9 @@ http://www.durablejs.org/examples/simple/1
 [top](Concepts#table-of-contents)  
 
 #### Consistency
+
+![Consistency Statechart](https://raw.github.com/jruizgit/rules/master/state.jpg)
+
 [top](Concepts#table-of-contents)  
 
 #### Scale

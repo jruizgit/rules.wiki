@@ -149,12 +149,14 @@ d.run({
 });
 ```
 #### Expressions 
-Each expression is a Json object. In its simpler form an expression is a set of name value pairs defining the name and the value of the properties to match on the target object. For example: The expression `{ subject:'approval' }`, read as 'subject equal to "approval"', matches the target object `{ id:5, amount:100, subject:'approval' }`. The list of supported operators:
+Expressions are used to define the rules antecedent. Each expression is a Json object. An expression is a set of name value pairs defining the names and values properties to match on the target object. The list of supported expression operators:
+
+* The equality operator is a simple name value. For example: The expression `{ subject:'approval' }`, read as 'subject equal to "approval"', matches the target object `{ id:5, amount:100, subject:'approval' }`. 
 
 * Logical operators (the position in the array is the execution order):  
   $and: []  
   $or: []  
-  For example: `{ $or: [{ subject: 'approval' }, $gt: { amount: 100 }] }` can be read as 'subject equal to "approval" or amount greater than 100. 
+  For example: `{ $or: [{ subject: 'approval' }, $gt: { amount: 100 }] }` is read as 'subject equal to "approval" or amount greater than 100. 
 
 * Equality operators:  
   $gt: { name: number }  
@@ -162,12 +164,12 @@ Each expression is a Json object. In its simpler form an expression is a set of 
   $neq: { name: number }  
   $lte:  { name: number }  
   $gte: { name: number }    
-  For example: `{ $lte: { amount: 10 } }` can be read as 'amount less than or equal to 10'. 
+  For example: `{ $lte: { amount: 10 } }` is read as 'amount less than or equal to 10'. 
 
 * Existential operators:  
   $ex: { name: 1 }  
   $nex: { name: 1 }  
-  For example: `{ $nex: { subject: 1 } }` can be read as 'subject field does not exist'.
+  For example: `{ $nex: { subject: 1 } }` is read as 'subject field does not exist'.
 
 [top](Concepts#table-of-contents)  
 

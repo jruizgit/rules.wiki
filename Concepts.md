@@ -77,7 +77,6 @@ Syntactic definition:
   * Trigger: which is an expression.  
   * Action: which is typically a function, but can also be a set of child rulesets.  
   * Destination: which the state to transition to.  
-[top](Concepts#table-of-contents)  
 
 ```javascript
 var d = require('durable');
@@ -114,6 +113,7 @@ d.run({
     }
 });
 ```
+[top](Concepts#table-of-contents)  
 #### Flowchart
 Syntactic definition:
 * A flowchart has a name postfixed by `$flow`.  
@@ -123,8 +123,6 @@ Syntactic definition:
   * A set of conditions arranged as a set of:  
     * Condition Name: is the stage to go to if the condition is met.  
     * Condition: which is an expression.  
-[top](Concepts#table-of-contents)  
-
 ```javascript
 var d = require('durable');
 d.run({
@@ -151,6 +149,7 @@ d.run({
     },
 });
 ```
+[top](Concepts#table-of-contents)  
 #### Expressions 
 Expressions are used to define the rules antecedent. Each expression is a Json object. An expression is a set of name value pairs defining the names and values properties to match on the target object. The list of supported expression operators:
 
@@ -159,6 +158,7 @@ Expressions are used to define the rules antecedent. Each expression is a Json o
 * Logical operators (the position in the array is the execution order):  
   $and: []  
   $or: []  
+
 For example: `{ $or: [{ subject: 'approval' }, $gt: { amount: 100 }] }` is read as 'subject equal to "approval" or amount greater than 100. 
 
 * Equality operators:  
@@ -167,15 +167,16 @@ For example: `{ $or: [{ subject: 'approval' }, $gt: { amount: 100 }] }` is read 
   $neq: { name: number }  
   $lte:  { name: number }  
   $gte: { name: number }    
-  For example: `{ $lte: { amount: 10 } }` is read as 'amount less than or equal to 10'. 
+
+For example: `{ $lte: { amount: 10 } }` is read as 'amount less than or equal to 10'. 
 
 * Existential operators:  
   $ex: { name: 1 }  
   $nex: { name: 1 }  
+
 For example: `{ $nex: { subject: 1 } }` is read as 'subject field does not exist'.
 
 [top](Concepts#table-of-contents)  
-
 #### Event Algebra  
 
 $all  

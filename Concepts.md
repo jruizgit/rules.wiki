@@ -293,7 +293,7 @@ http://www.durablejs.org/examples/simple/1
   1. Store new state. 
   2. Remove action from ruleset action hashset.  
 
-Note: If an error happens at any point after #1 (which runs as a single redis script), the action will be picked up again when its score is less than `new Date().getTime()`. The implication is that all operations,  including the action function, have to be idempotent.
+Note: If an error happens at any point after #1 (which runs as a single redis script), the action will be picked up again when its score is less than `new Date().getTime()`. The implication is that all operations,  including the action function, will be executed at least once, therefore they have to be idempotent.
   
 [top](Concepts#table-of-contents)  
 

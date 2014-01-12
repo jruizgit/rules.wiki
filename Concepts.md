@@ -161,8 +161,7 @@ Expressions are used to define the rules antecedent. Each expression is a Json o
 * Logical operators (the position in the array is the execution order):  
   $and: []  
   $or: []  
-
-For example: `{ $or: [{ subject: 'approval' }, $gt: { amount: 100 }] }` is read as 'subject equal to "approval" or amount greater than 100. 
+  For example: `{ $or: [{ subject: 'approval' }, $gt: { amount: 100 }] }` is read as 'subject equal to "approval" or amount greater than 100. 
 
 * Equality operators:  
   $gt: { name: number }  
@@ -170,14 +169,12 @@ For example: `{ $or: [{ subject: 'approval' }, $gt: { amount: 100 }] }` is read 
   $neq: { name: number }  
   $lte:  { name: number }  
   $gte: { name: number }    
-
-For example: `{ $lte: { amount: 10 } }` is read as 'amount less than or equal to 10'. 
+  For example: `{ $lte: { amount: 10 } }` is read as 'amount less than or equal to 10'. 
 
 * Existential operators:  
   $ex: { name: 1 }  
   $nex: { name: 1 }  
-
-For example: `{ $nex: { subject: 1 } }` is read as 'subject field does not exist'.
+  For example: `{ $nex: { subject: 1 } }` is read as 'subject field does not exist'.
 
 [top](Concepts#table-of-contents)  
 #### Event Algebra  

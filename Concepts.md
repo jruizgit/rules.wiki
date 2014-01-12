@@ -37,6 +37,7 @@ Durable Rules provides a management web interface based on svg and driven by d3.
 [top](Concepts#table-of-contents)  
 
 #### Rules
+Syntactic definition:  
 * A ruleset has a name.  
 * A ruleset contains a set of named rules.  
 * Each rule consists of  
@@ -67,14 +68,15 @@ d.run({
 [top](Concepts#table-of-contents)  
 
 #### Statechart
-A statechart has a name postfixed by `$state`.  
-A statechart contains a set of named states.  
-Each state contains a set of named transitions.  
-A state can also contain a child statechart, which name is postfixed by `$state`.  
-Each transition consists of:  
-Trigger: which is an expression.  
-Action: which is typically a function, but can also be a set of child rulesets.  
-Destination: which the state to transition to.  
+Syntactic definition:  
+* A statechart has a name postfixed by `$state`.  
+* A statechart contains a set of named states.  
+* Each state contains a set of named transitions.  
+* A state can also contain a child statechart, which name is postfixed by `$state`.  
+* Each transition consists of:  
+  * Trigger: which is an expression.  
+  * Action: which is typically a function, but can also be a set of child rulesets.  
+  * Destination: which the state to transition to.  
 [top](Concepts#table-of-contents)  
 
 ```javascript
@@ -113,13 +115,14 @@ d.run({
 });
 ```
 #### Flowchart
-A flowchart has a name postfixed by `$flow`.  
-A flowchart contains a set of named stages.  
-Each stage consists of:  
-Action: which is typically a function, but can also be a set of child rulesets.  
-A set of conditions arranged as a set of:  
-Condition Name: is the stage to go to if the condition is met.  
-Condition: which is an expression.  
+Syntactic definition:
+* A flowchart has a name postfixed by `$flow`.  
+* A flowchart contains a set of named stages.  
+* Each stage consists of:  
+  * Action: which is typically a function, but can also be a set of child rulesets.  
+  * A set of conditions arranged as a set of:  
+    * Condition Name: is the stage to go to if the condition is met.  
+    * Condition: which is an expression.  
 [top](Concepts#table-of-contents)  
 
 ```javascript
@@ -156,7 +159,7 @@ Expressions are used to define the rules antecedent. Each expression is a Json o
 * Logical operators (the position in the array is the execution order):  
   $and: []  
   $or: []  
-  For example: `{ $or: [{ subject: 'approval' }, $gt: { amount: 100 }] }` is read as 'subject equal to "approval" or amount greater than 100. 
+For example: `{ $or: [{ subject: 'approval' }, $gt: { amount: 100 }] }` is read as 'subject equal to "approval" or amount greater than 100. 
 
 * Equality operators:  
   $gt: { name: number }  
@@ -169,7 +172,7 @@ Expressions are used to define the rules antecedent. Each expression is a Json o
 * Existential operators:  
   $ex: { name: 1 }  
   $nex: { name: 1 }  
-  For example: `{ $nex: { subject: 1 } }` is read as 'subject field does not exist'.
+For example: `{ $nex: { subject: 1 } }` is read as 'subject field does not exist'.
 
 [top](Concepts#table-of-contents)  
 

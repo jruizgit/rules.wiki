@@ -180,7 +180,8 @@ Expressions are used to define the rules antecedent. Each expression is a Json o
 #### Event Algebra  
 There are two expression operators, which allow for complex coordination of events also known as event algebra. `$all` wait for all matching events to happen. `$any` wait for any matching event to occur.  
 * $all: { name: expression, name: expression...}  
-* $any: { name: expression, name: expression...}
+* $any: { name: expression, name: expression...}  
+
 ```javascript
 $any: {
    a$all: {

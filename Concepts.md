@@ -30,6 +30,8 @@ Node.js is the program hosting environment and Redis is used to store the user a
 
 Durable Rules provides a management web interface based on svg and driven by d3.js. The user interface provides visualization of program structure as well as state overlays. This enables the analysis of code execution sequences, provides an intuitive set of actions for testing and repairing program instances.  
 
+Note: This work in an apocryphal opinion. It is the result of my own research and experimentation. It does not represent the views or opinions of the company I work for.  
+  
 [top](Concepts#table-of-contents)  
 
 ### Abstraction

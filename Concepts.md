@@ -185,12 +185,12 @@ There are two expression operators, which allow for complex coordination of even
 ```javascript
 $any: {
    a$all: {
-      a: { subject: 'approve' },
-      b: { $lt: { total: 1000 }}
+      a: { request: 'approve' },
+      b: { response: 'yes' }
    },
    b$all: {
-      a: { subject: 'review' },
-      b: { $lt: { amount: 1000 }}
+      a: { request: 'approve' },
+      b: { response: 'no' }
    }
 }
 ```

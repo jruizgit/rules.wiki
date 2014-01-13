@@ -131,8 +131,8 @@ d.run({
     achart$flow: {
         input: {
             to: {
-                request: { $lte: { amount: 1000 },
-                deny: { subject: 'approve' }
+                request: { $lte: { amount: 1000 } },
+                deny: { $gt: { amount: 1000 } }
             }
         },
         request: {
@@ -181,7 +181,18 @@ Expressions are used to define the rules antecedent. Each expression is a Json o
 There are two expression operators, which allow for complex coordination of events also known as event algebra. `$all` wait for all matching events to happen. `$any` wait for any matching event to occur.  
 * $all: { name: expression, name: expression...}  
 * $any: { name: expression, name: expression...}
-
+```javascript
+$any: {
+   a$all: {
+      a: { subject: 'approve' },
+      b: { $lt: { total: 1000 }}
+   },
+   b$all: {
+      a: { subject: 'review' },
+      b: { $lt: { amount: 1000 }}
+   }
+}
+```
 [top](Concepts#table-of-contents)  
 
 #### Actions

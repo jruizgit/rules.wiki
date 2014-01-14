@@ -200,6 +200,20 @@ $any: {
 [top](Concepts#table-of-contents)  
 
 #### Actions
+Actions can be synchronous:
+
+Asynchronous actions take a completion callback as a parameter, which should be called when the action is done. If there is an error, by convention is has to be passed in the first argument of the callback.
+```javascript 
+function deny (s, complete) {
+    var mailOptions = {
+        from: 'approval',
+        to: s.from,
+        subject: 'Request for ' + s.amount + ' has been denied.'
+    };
+    transport.sendMail(mailOptions, complete);
+}
+```
+
 [top](Concepts#table-of-contents)  
 
 #### Parallel

@@ -39,6 +39,7 @@ _Note: This work is the result of my own research and experimentation and does n
 [top](Concepts#table-of-contents)  
 
 #### Rules
+Rules are the basic building blocks of the system. 
 Syntactic definition:  
 * A ruleset has a name.  
 * A ruleset contains a set of named rules.  
@@ -256,6 +257,55 @@ d.run({
 [top](Concepts#table-of-contents)  
 
 #### Parallel
+
+```javascript
+var d = require('durable');
+d.run({
+    parallel: {
+        r1: {
+            when: { start: 'yes' },
+            run: {
+                one: {
+                    r1: {
+                        when: { $s: { $nex: { start: 1 } } },
+                        run: function (s) {
+                            s.startTimer('myTimer', 3);
+                        }
+                    },
+                    r2: {
+                        when: { $t: 'myTimer' },
+                        run: function (s) {
+                            s.signal({ id: 2, end: 'one' });
+                        }
+                    }
+                },
+                two: {
+                    r1: {
+                        when: { $s: { $nex: { start: 1 } } },
+                        run: function (s) {
+                            s.startTimer('myTimer', 6);
+                        }
+                    },
+                    r2: {
+                        when: { $t: 'myTimer' },
+                        run: function (s) {
+                            s.signal({ id: 3, end: 'two' });
+                        }
+                    }
+                }
+            }
+        },
+        r2: {
+            whenAll: {
+                first: { end: 'one' },
+                second: { end: 'two' }
+            },
+            run: function (s) { console.log('done'); }
+        }
+    }
+});
+```
+
 [top](Concepts#table-of-contents)  
 
 ### Event Sources

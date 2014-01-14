@@ -205,7 +205,7 @@ d.run({
         }
     }
 });
-```  
+```
 [top](Concepts#table-of-contents)  
 
 #### Actions
@@ -252,8 +252,7 @@ d.run({
         }
     }
 });
-```  
-
+```
 [top](Concepts#table-of-contents)  
 
 #### Parallel

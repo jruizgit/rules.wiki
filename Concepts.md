@@ -200,9 +200,18 @@ $any: {
 [top](Concepts#table-of-contents)  
 
 #### Actions
-Actions can be synchronous:
+Two kinds of actions are supported.
 
-Asynchronous actions take a completion callback as a parameter, which should be called when the action is done. If there is an error, by convention is has to be passed in the first argument of the callback.
+1. Synchronous actions take the user state as a parameter. Errors are returned by throwing exceptions.
+
+```javascript
+function repeat(s) {
+    s.attempt = (s.attempt ? s.attempt + 1: 1);
+}
+```
+
+2. Asynchronous actions take a completion callback as the second parameter, which should be called when the action is done. If there is an error, by convention is has to be passed in the first argument of the callback.   
+
 ```javascript 
 function deny (s, complete) {
     var mailOptions = {
@@ -213,6 +222,10 @@ function deny (s, complete) {
     transport.sendMail(mailOptions, complete);
 }
 ```
+Important remarks:
+* When there is an error, Durable Rules runtime will reclaim control and the action will be retried later (see [Consistency](concepts#consistency) for details).
+* The event that originated the action execution will be included in the user state object 's'. It can be retrieved by calling the function `s.getOutput()`. If the action is executed when coordinating several events
+
 
 [top](Concepts#table-of-contents)  
 

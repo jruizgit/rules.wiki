@@ -199,18 +199,18 @@ d.run({
                 b$all: {
                     a: { request: 'approve' },
                     b: { response: 'no' }
+                }
             },
             run: function(s) { }
         }
     }
 });
 ```  
-
 [top](Concepts#table-of-contents)  
 
 #### Actions
 
-Synchronous actions take the user state as a parameter. Errors are returned by throwing exceptions.
+Synchronous actions take the user state as a parameter. Errors are returned by throwing exceptions.  
 
 ```javascript
 function repeat(s) {

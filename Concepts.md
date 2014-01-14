@@ -184,7 +184,7 @@ There are two expression operators, which allow for complex coordination of even
 * $all: { name: expression, name: expression...}  
 * $any: { name: expression, name: expression...}  
 
-These two operators can be combined as in the example below (will wait for the first of two cases each of which will wait for two events):
+These two operators can be combined as in the example below (will wait for the first of two cases each of which will wait for two events):  
 
 ```javascript
 var d = require('durable');
@@ -205,6 +205,7 @@ d.run({
     }
 });
 ```  
+
 [top](Concepts#table-of-contents)  
 
 #### Actions

@@ -200,7 +200,6 @@ $any: {
 [top](Concepts#table-of-contents)  
 
 #### Actions
-Two kinds of actions are supported.
 
 1. Synchronous actions take the user state as a parameter. Errors are returned by throwing exceptions.
 
@@ -212,7 +211,7 @@ function repeat(s) {
 
 2. Asynchronous actions take a completion callback as the second parameter, which should be called when the action is done. If there is an error, by convention is has to be passed in the first argument of the callback.   
 
-```javascript 
+```javascript
 function deny (s, complete) {
     var mailOptions = {
         from: 'approval',
@@ -224,7 +223,27 @@ function deny (s, complete) {
 ```
 Important remarks:
 * When there is an error, Durable Rules runtime will reclaim control and the action will be retried later (see [Consistency](concepts#consistency) for details).
-* The event that originated the action execution will be included in the user state object 's'. It can be retrieved by calling the function `s.getOutput()`. If the action is executed when coordinating several events
+* The event that originates the action is included in the user state object 's' and can be retrieved by calling the function `s.getOutput()`. 
+* If the action is executed when coordinating several events (using event algebra), the output is a graph that follows the structure provided in the originating expression.
+
+```javascript
+var d = require('durable');
+d.run({
+    aruleset: {
+        rule1: {
+            whenAll: { 
+                request: { subject: 'approve' },
+                reply: { status: 'approved' }
+            },
+            run: function(s) { 
+                console.log(s.getOutput().request.subject); // approve
+                console.log(s.getOutput().reply.status); // approved
+            }
+        }
+    }
+});
+```
+
 
 
 [top](Concepts#table-of-contents)  

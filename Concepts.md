@@ -185,23 +185,31 @@ There are two expression operators, which allow for complex coordination of even
 * $any: { name: expression, name: expression...}  
 
 These two operators can be combined as in the example below (will wait for the first of two cases each of which will wait for two events):
+
 ```javascript
-$any: {
-   a$all: {
-      a: { request: 'approve' },
-      b: { response: 'yes' }
-   },
-   b$all: {
-      a: { request: 'approve' },
-      b: { response: 'no' }
-   }
-}
-```
+var d = require('durable');
+d.run({
+    aruleset: {
+        rule1: {
+            whenAny: {
+                a$all: {
+                    a: { request: 'approve' },
+                    b: { response: 'yes' }
+                },
+                b$all: {
+                    a: { request: 'approve' },
+                    b: { response: 'no' }
+            },
+            run: function(s) { }
+        }
+    }
+});
+```  
 [top](Concepts#table-of-contents)  
 
 #### Actions
 
-1. Synchronous actions take the user state as a parameter. Errors are returned by throwing exceptions.
+Synchronous actions take the user state as a parameter. Errors are returned by throwing exceptions.
 
 ```javascript
 function repeat(s) {
@@ -209,7 +217,7 @@ function repeat(s) {
 }
 ```
 
-2. Asynchronous actions take a completion callback as the second parameter, which should be called when the action is done. If there is an error, by convention is has to be passed in the first argument of the callback.   
+Asynchronous actions take a completion callback as the second parameter, which should be called when the action is done. If there is an error, by convention is has to be passed in the first argument of the callback.   
 
 ```javascript
 function deny (s, complete) {
@@ -221,8 +229,9 @@ function deny (s, complete) {
     transport.sendMail(mailOptions, complete);
 }
 ```
-Important remarks:
-* When there is an error, Durable Rules runtime will reclaim control and the action will be retried later (see [Consistency](concepts#consistency) for details).
+
+Remarks:
+* When there is an error, Durable Rules runtime will reclaim control and the action will be retried later (see [consistency](concepts#consistency) section for more details).
 * The event that originates the action is included in the user state object 's' and can be retrieved by calling the function `s.getOutput()`. 
 * If the action is executed when coordinating several events (using event algebra), the output is a graph that follows the structure provided in the originating expression.
 
@@ -242,9 +251,7 @@ d.run({
         }
     }
 });
-```
-
-
+```  
 
 [top](Concepts#table-of-contents)  
 

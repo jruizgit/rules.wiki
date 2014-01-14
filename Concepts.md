@@ -268,29 +268,21 @@ d.run({
                 one: {
                     r1: {
                         when: { $s: { $nex: { start: 1 } } },
-                        run: function (s) {
-                            s.startTimer('myTimer', 3);
-                        }
+                        run: function (s) { s.startTimer('myTimer', 3); }
                     },
                     r2: {
                         when: { $t: 'myTimer' },
-                        run: function (s) {
-                            s.signal({ id: 2, end: 'one' });
-                        }
+                        run: function (s) { s.signal({ id: 2, end: 'one' }); }
                     }
                 },
                 two: {
                     r1: {
                         when: { $s: { $nex: { start: 1 } } },
-                        run: function (s) {
-                            s.startTimer('myTimer', 6);
-                        }
+                        run: function (s) { s.startTimer('myTimer', 6); }
                     },
                     r2: {
                         when: { $t: 'myTimer' },
-                        run: function (s) {
-                            s.signal({ id: 3, end: 'two' });
-                        }
+                        run: function (s) { s.signal({ id: 3, end: 'two' }); }
                     }
                 }
             }
@@ -313,6 +305,16 @@ d.run({
 [top](Concepts#table-of-contents)  
 
 #### Messages
+Message passing is the basic mechanism for coordinating events. Messages have a unique identifier, which is used to ensure the post method consistency contract. Messages are addressed to a session (user state) of a ruleset. If the addressed session doesn't exist, a new session is created. Messages can be posted to the REST API:
+```javascript
+POST: http://example.com/ping/1
+{ 
+    id: 1,
+    content: 'a'
+}
+```
+Messages can also be sent internally between rulesets:
+
 [top](Concepts#table-of-contents)  
 
 #### Timers

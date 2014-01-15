@@ -318,6 +318,27 @@ Messages can also be sent internally between rulesets:
 [top](Concepts#table-of-contents)  
 
 #### Timers
+```javascript
+var d = require('durable');
+d.run({
+    timer: {
+        r1: {
+            when: { start: 'yes' },
+            run: function (s) {
+                s.start = new Date().toString();
+                s.startTimer('myTimer', 5);
+            }
+        },
+        r2: {
+            when: { $t: 'myTimer' },
+            run: function (s) {
+                console.log('started @' + s.start);
+                console.log('timeout @' + new Date());
+            }
+        }
+    }
+});
+```
 [top](Concepts#table-of-contents)  
 
 ### Advanced Topics

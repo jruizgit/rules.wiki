@@ -258,6 +258,7 @@ d.run({
 
 #### Parallel
 
+The ruleset below, when r1 antecedent is met, will start two parallel rulesets named 'one' and 'two'. Rulesets 'one' and 'two' will signal completion to its parent ruleset when the [timers](concepts#timers) complete.
 ```javascript
 var d = require('durable');
 d.run({

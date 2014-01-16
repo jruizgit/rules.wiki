@@ -69,6 +69,7 @@ d.run({
 [top](Concepts#table-of-contents)  
 
 #### Statechart
+A statechart is a finite state machine. The machine can be in only one of a finite number of states and can change from one state to another when initiated by a triggering event or condition.  
 Syntactic definition:  
 * A statechart has a name postfixed by `$state`.  
 * A statechart contains a set of named states.  

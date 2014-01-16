@@ -410,7 +410,8 @@ http://www.durablejs.org/examples/simple/1
 
 #### Scale
 
-In the inference section, I glossed over the details of steps 2.iv and 3.iv. The forward chaining algorithms published require heavy use of memory. In order to scale, and be able to use several cores to evaluate the same ruleset, it is necessary to store the state in a cache external to the processes. There are three important challenges with this approach:
+In the inference section, I glossed over the details of steps 2.iv and 3.iv. The forward chaining algorithms published require heavy use of memory. In order to scale, and be able to use several cores to evaluate the same ruleset, it is necessary to store the state in a cache external to the processes. There are three important challenges with this approach:  
+
 1. Concurrent evaluation of join
 2. Reducing the number of cache access
 3. Fault tolerance 

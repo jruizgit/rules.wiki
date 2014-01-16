@@ -340,9 +340,8 @@ d.run({
 
 ### Advanced Topics
 -------
-
 #### Inference  
-Inference allows for very efficient rule evaluation. In traditional systems a 
+A common pattern in traditional middle tier software is to store messages in a message queue, while a background process dequeues messages, deserializes correlated user state and evaluates rulesets. Inference allows for a much more efficient approach, messages are evaluated upfront, the user sate does not need to be deserialized for rule evaluation and the entire ruleset does not need to be re-evaluated for every message.
 Consider the following ruleset:
 ```javascript
 var d = require('durable');
@@ -412,12 +411,13 @@ http://www.durablejs.org/examples/simple/1
 
 #### Scale
 
-In the inference section, I glossed over the details of steps 2.iv and 3.iv. The forward chaining algorithms documented require keeping state in memory. In order to scale out and be able to use several cores to evaluate the same ruleset, it is necessary to store the state in a cache external to the processes. There are three important considerations with this approach:
+In the inference section, I glossed over the details of steps 2.iv and 3.iv. The forward chaining algorithms published require keeping a good deal of state in memory. In order to scale out and be able to use several cores to evaluate the same ruleset, it is necessary to store the state in a cache external to the processes. There are three important considerations with this approach:
 1. Concurrent evaluation of join
 2. Reducing the number of cache access
 3. Fault tolerance 
 
-
+Redis features such as sorted sets, single threaded multi command execution and Lua scripting as well as a slight variation of the forward chaining algorithm on memory management and join evaluation, make it possible to address the three problems above.
+  
 ![Scale](https://raw.github.com/jruizgit/rules/master/scale.jpg)
 [top](Concepts#table-of-contents)  
 

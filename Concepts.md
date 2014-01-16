@@ -341,8 +341,7 @@ d.run({
 ### Advanced Topics
 -------
 #### Inference  
-A common pattern in traditional middle tier software is to store messages in a message queue, while a background process dequeues messages, deserializes correlated user state and evaluates rulesets. Inference allows for a much more efficient approach, messages are evaluated upfront, the user sate does not need to be deserialized for rule evaluation and the entire ruleset does not need to be re-evaluated for every message.
-Consider the following ruleset:
+A common pattern in traditional middle tier software is to store messages in a message queue, while a background process dequeues messages, deserializes correlated user state and evaluates rulesets. Inference allows for a much more efficient approach where messages are evaluated upfront, user sate is not deserialized for rule evaluation and the entire ruleset is not re-evaluated for every message. Consider the following ruleset:
 ```javascript
 var d = require('durable');
 d.run({

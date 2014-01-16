@@ -5,7 +5,7 @@
   * [Rules](concepts#rules)
   * [Statechart](concepts#statechart)
   * [Flowchart](concepts#flowchart) 
-  * [Expressions](concepts#expression)
+  * [Expressions](concepts#expressions)
   * [Event Algebra](concepts#event-algebra)
   * [Actions](concepts#actions)
   * [Parallel](concepts#parallel)
@@ -44,8 +44,8 @@ Syntactic definition:
 * A ruleset has a name.  
 * A ruleset contains a set of named rules.  
 * Each rule consists of  
-  * Antecedent (when): which is an expression.  
-  * Consequent (run): which is typically a function, but can also be a set of child rulesets.  
+  * Antecedent (when): which is an [expression](concepts#expression).  
+  * Consequent (run): which is typically an [action](concepts#actions), but can also be a set of child rulesets.  
 
 ```javascript
 var d = require('durable');
@@ -77,8 +77,8 @@ Syntactic definition:
 * Each state contains a set of named transitions.  
 * A state can also contain a child statechart, which name is postfixed by `$state`.  
 * Each transition consists of:  
-  * Trigger: which is an expression.  
-  * Action: which is typically a function, but can also be a set of child rulesets.  
+  * Trigger: which is an [expression](concepts#expression).  
+  * Action: which is typically an [action](concepts#actions), but can also be a set of child rulesets.  
   * Destination: which the state to transition to.  
 
 ```javascript
@@ -123,10 +123,10 @@ Syntactic definition:
 * A flowchart has a name postfixed by `$flow`.  
 * A flowchart contains a set of named stages.  
 * Each stage consists of:  
-  * Action: which is typically a function, but can also be a set of child rulesets.  
+  * Action: which is typically an [action](concepts#actions), but can also be a set of child rulesets.  
   * A set of conditions arranged as a set of:  
     * Condition Name: is the stage to go to if the condition is met.  
-    * Condition: which is an expression.  
+    * Condition: which is an [expression](concepts#expression).  
 
 ```javascript
 var d = require('durable');

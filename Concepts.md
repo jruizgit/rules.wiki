@@ -14,8 +14,8 @@
   * [Timers](concepts#timers)
 * [Advanced Topics](concepts#advanced-topics)
   * [Inference](concepts#inference)
-  * [Consistency](concepts#consistency)
   * [Scale](concepts#scale)
+  * [Consistency](concepts#consistency)
   * [Benchmark](concepts#benchmark)  
 
 ### Introduction
@@ -410,15 +410,15 @@ http://www.durablejs.org/examples/simple/1
 
 #### Scale
 
-In the inference section, I glossed over the details of steps 2.iv and 3.iv. The forward chaining algorithms published require heavy use of memory. In order to scale, and be able to use several cores to evaluate the same ruleset, it is necessary to store the state in a cache external to the processes. There are three important challenges with this approach:  
+In the [inference](concepts#inference) section, I glossed over the details of steps 2.iv and 3.iv. The forward chaining algorithms published require heavy use of memory. In order to scale, and be able to use several cores to evaluate the same ruleset, it is necessary to store the state in a cache external to the processes. There are three important challenges with this approach:  
 
 1. Concurrent evaluation of join
 2. Reducing the number of cache access
 3. Fault tolerance 
 
-Redis features such as sorted sets, single threaded multi command execution and Lua scripting as well as a slight variation of the forward chaining algorithm on memory management and join evaluation, make it possible to address the three problems above.
+With Redis features such as sorted sets, single threaded multi command execution and Lua scripting as well as a slight variation of the forward chaining algorithm on memory management and join evaluation, it is possible to efficiently address the three problems above.
   
-![Scale](https://raw.github.com/jruizgit/rules/master/scale.jpg)
+![Scale](https://raw.github.com/jruizgit/rules/master/scale.jpg)  
 [top](Concepts#table-of-contents)  
 
 #### Consistency

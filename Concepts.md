@@ -36,15 +36,13 @@ _Note: This work is the result of my own research and experimentation and does n
 
 ### Abstraction
 -----
-[top](Concepts#table-of-contents)  
-
 #### Rules
 Rules are the basic building blocks of the system. 
 Syntactic definition:  
 * A ruleset has a name.  
 * A ruleset contains a set of named rules.  
 * Each rule consists of  
-  * Antecedent (when): which is an [expression](concepts#expression).  
+  * Antecedent (when): which is an [expression](concepts#expressions).  
   * Consequent (run): which is typically an [action](concepts#actions), but can also be a set of child rulesets.  
 
 ```javascript
@@ -77,7 +75,7 @@ Syntactic definition:
 * Each state contains a set of named transitions.  
 * A state can also contain a child statechart, which name is postfixed by `$state`.  
 * Each transition consists of:  
-  * Trigger: which is an [expression](concepts#expression).  
+  * Trigger: which is an [expression](concepts#expressions).  
   * Action: which is typically an [action](concepts#actions), but can also be a set of child rulesets.  
   * Destination: which the state to transition to.  
 
@@ -126,7 +124,7 @@ Syntactic definition:
   * Action: which is typically an [action](concepts#actions), but can also be a set of child rulesets.  
   * A set of conditions arranged as a set of:  
     * Condition Name: is the stage to go to if the condition is met.  
-    * Condition: which is an [expression](concepts#expression).  
+    * Condition: which is an [expression](concepts#expressions).  
 
 ```javascript
 var d = require('durable');
@@ -303,8 +301,6 @@ d.run({
 
 ### Event Sources
 ------
-[top](Concepts#table-of-contents)  
-
 #### Messages
 Message passing is the basic mechanism for coordinating events. Messages have a unique identifier, which is used to ensure the post method consistency contract. Messages are addressed to a session (user state) of a ruleset. If the addressed session doesn't exist, a new session is created. Messages can be posted to the REST API:
 ```javascript
@@ -344,10 +340,9 @@ d.run({
 
 ### Advanced Topics
 -------
-[top](Concepts#table-of-contents)  
 
 #### Inference  
-
+Inference allows for very efficient rule evaluation. In traditional systems a 
 Consider the following ruleset:
 ```javascript
 var d = require('durable');
@@ -415,6 +410,17 @@ http://www.durablejs.org/examples/simple/1
 
 [top](Concepts#table-of-contents)  
 
+#### Scale
+
+In the inference section, I glossed over the details of steps 2.iv and 3.iv. The forward chaining algorithms documented require keeping state in memory. In order to scale out and be able to use several cores to evaluate the same ruleset, it is necessary to store the state in a cache external to the processes. There are three important considerations with this approach:
+1. Concurrent evaluation of join
+2. Reducing the number of cache access
+3. Fault tolerance 
+
+
+![Scale](https://raw.github.com/jruizgit/rules/master/scale.jpg)
+[top](Concepts#table-of-contents)  
+
 #### Consistency
 
 ![Consistency Statechart](https://raw.github.com/jruizgit/rules/master/state.jpg)
@@ -437,11 +443,6 @@ http://www.durablejs.org/examples/simple/1
 
 Note: If an error happens at any point after #1 (which runs as a single redis script), the action will be picked up again when its score is less than `new Date().getTime()`. The implication is that all operations,  including the action function, will be executed at least once, therefore they have to be idempotent.
   
-[top](Concepts#table-of-contents)  
-
-#### Scale
-
-![Scale](https://raw.github.com/jruizgit/rules/master/scale.jpg)
 [top](Concepts#table-of-contents)  
 
 #### Benchmark

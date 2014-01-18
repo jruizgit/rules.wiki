@@ -117,7 +117,7 @@ d.run({
 [top](Concepts#table-of-contents)  
 
 #### Flowchart
-Syntactic definition:
+A flowchart is typically used to represent complex processes and programs. Flowcharts consist of processing steps and decisions, which are ordered by connecting them with arrows. Syntactic definition:
 * A flowchart has a name postfixed by `$flow`.  
 * A flowchart contains a set of named stages.  
 * Each stage consists of:  

@@ -5,10 +5,10 @@
   * [Rules](concepts#rules)
   * [Statechart](concepts#statechart)
   * [Flowchart](concepts#flowchart) 
+  * [Parallel](concepts#parallel)
   * [Expressions](concepts#expressions)
   * [Event Algebra](concepts#event-algebra)
   * [Actions](concepts#actions)
-  * [Parallel](concepts#parallel)
 * [Event Sources](concepts#event-sources)
   * [Messages](concepts#messages)
   * [Timers](concepts#timers)
@@ -153,6 +153,50 @@ d.run({
 });
 ```
 [top](Concepts#table-of-contents)  
+#### Parallel
+When parallel execution is started the user state is forked. Parallels can be synchronized.
+The ruleset below, when r1 antecedent is met, will start two parallel rulesets named 'one' and 'two'. Rulesets 'one' and 'two' will synchronize by signaling completion to its parent ruleset when the [timers](concepts#timers) complete.
+```javascript
+var d = require('durable');
+d.run({
+    parallel: {
+        r1: {
+            when: { start: 'yes' },
+            run: {
+                one: {
+                    r1: {
+                        when: { $s: { $nex: { start: 1 } } },
+                        run: function (s) { s.startTimer('myTimer', 3); }
+                    },
+                    r2: {
+                        when: { $t: 'myTimer' },
+                        run: function (s) { s.signal({ id: 2, end: 'one' }); }
+                    }
+                },
+                two: {
+                    r1: {
+                        when: { $s: { $nex: { start: 1 } } },
+                        run: function (s) { s.startTimer('myTimer', 6); }
+                    },
+                    r2: {
+                        when: { $t: 'myTimer' },
+                        run: function (s) { s.signal({ id: 3, end: 'two' }); }
+                    }
+                }
+            }
+        },
+        r2: {
+            whenAll: {
+                first: { end: 'one' },
+                second: { end: 'two' }
+            },
+            run: function (s) { console.log('done'); }
+        }
+    }
+});
+```
+
+[top](Concepts#table-of-contents)  
 
 #### Expressions 
 Expressions are used to define the rules antecedent. Each expression is a Json object. An expression is a set of name value pairs defining the names and values properties to match on the target object. The list of supported expression operators:
@@ -254,50 +298,6 @@ d.run({
 ```
 [top](Concepts#table-of-contents)  
 
-#### Parallel
-
-The ruleset below, when r1 antecedent is met, will start two parallel rulesets named 'one' and 'two'. Rulesets 'one' and 'two' will signal completion to its parent ruleset when the [timers](concepts#timers) complete.
-```javascript
-var d = require('durable');
-d.run({
-    parallel: {
-        r1: {
-            when: { start: 'yes' },
-            run: {
-                one: {
-                    r1: {
-                        when: { $s: { $nex: { start: 1 } } },
-                        run: function (s) { s.startTimer('myTimer', 3); }
-                    },
-                    r2: {
-                        when: { $t: 'myTimer' },
-                        run: function (s) { s.signal({ id: 2, end: 'one' }); }
-                    }
-                },
-                two: {
-                    r1: {
-                        when: { $s: { $nex: { start: 1 } } },
-                        run: function (s) { s.startTimer('myTimer', 6); }
-                    },
-                    r2: {
-                        when: { $t: 'myTimer' },
-                        run: function (s) { s.signal({ id: 3, end: 'two' }); }
-                    }
-                }
-            }
-        },
-        r2: {
-            whenAll: {
-                first: { end: 'one' },
-                second: { end: 'two' }
-            },
-            run: function (s) { console.log('done'); }
-        }
-    }
-});
-```
-
-[top](Concepts#table-of-contents)  
 
 ### Event Sources
 ------

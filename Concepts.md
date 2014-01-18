@@ -420,7 +420,7 @@ In the [inference](concepts#inference) section, I glossed over the details of st
 2. Reducing the number of cache access
 3. Fault tolerance 
 
-With Redis features such as sorted sets, single threaded multi command execution and Lua scripting as well as a slight variation of the forward chaining algorithm on memory management and join evaluation, it is possible to efficiently address the three problems above. The key variation in the algorithm is the join state now is pushed all the way down to the action nodes, which are in charge of storing that information in the cache as well as evaluating upstream joins. In the example above, the following sorted sets will be created:  
+With Redis features such as sorted sets, single threaded multi command execution and Lua scripting as well as a slight variation of the forward chaining algorithm on memory management and join evaluation, it is possible to efficiently address the three problems above. The key variation in the algorithm: the join state is now pushed all the way down to the action nodes. The action nodes now are in charge of storing the information in the cache as well as evaluating upstream joins. To illustrate the point, in the example above, the following sorted sets are created to store the join information:
 
 * approve.r1.$m.mySession
 * approve.r2.$s.$s.mySession
@@ -428,10 +428,10 @@ With Redis features such as sorted sets, single threaded multi command execution
 
 The join evaluation works as follows:   
 
-1. In step 2.iv an entry with 'mySession' (the session id) will be added to approve.r2.$s.$s.mySession with Date().getTime() score.
-2. The action node will evaluate the join by testing if both approve.r2.$s.$s.mySession and approve.r2.$m.$m.mySession have an entry. The test will be false at this point.
-3. In step 3.iv an entry with '2' will be added to approve.r2.$m.$m.mySession.
-4. The action node will evaluate the join by testing if both approve.r2.$s.$s.mySession and approve.r2.$m.$m.mySession have an entry. The test will be true at this point.
+1. In step 2.iv an entry with 'mySession' (the session id) is added to approve.r2.$s.$s.mySession with Date().getTime() score.
+2. The action node evaluates the join by testing if both approve.r2.$s.$s.mySession and approve.r2.$m.$m.mySession have an entry. The test will be false at this point.
+3. In step 3.iv an entry with '2' is added to approve.r2.$m.$m.mySession.
+4. The action node evaluates the join by testing if both approve.r2.$s.$s.mySession and approve.r2.$m.$m.mySession have an entry. The test will be true at this point.
 
 With this change storing the event changes and evaluating joins can be done in a single redis access, ensuring consistency and reducing the number of cache accesses. 
 

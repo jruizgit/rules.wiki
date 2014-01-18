@@ -418,7 +418,8 @@ In the [inference](concepts#inference) section, I glossed over the details of st
 2. Reducing the number of cache access
 3. Fault tolerance 
 
-With Redis features such as sorted sets, single threaded multi command execution and Lua scripting as well as a slight variation of the forward chaining algorithm on memory management and join evaluation, it is possible to efficiently address the three problems above.
+With Redis features such as sorted sets, single threaded multi command execution and Lua scripting as well as a slight variation of the forward chaining algorithm on memory management and join evaluation, it is possible to efficiently address the three problems above. Specifically the join state is pushed all the way down to the action nodes, which now are in charge of storing that information in the cache as well as evaluating upstream joins. In the example above we the following sorted sets will be created:
+
   
 ![Scale](https://raw.github.com/jruizgit/rules/master/scale.jpg)  
 [top](Concepts#table-of-contents)  

@@ -30,5 +30,5 @@ Durable Rules relies on state of the art technologies:
 #### Resources  
 To learn more:
 * [Setup] (http://www.github.com/jruizgit/rules/wiki/setup)
-* [Approve Tutorial] (http://www.github.com/jruizgit/rules/wiki/approve-tutorial)
+* [Tutorial] (http://www.github.com/jruizgit/rules/wiki/tutorial)
 * [Concepts] (http://www.github.com/jruizgit/rules/wiki/concepts)

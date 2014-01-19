@@ -414,11 +414,11 @@ http://www.durablejs.org/examples/simple/1
 
 #### Scale
 
-The goal of scaling out is increasing the system throughput by adding more hardware. Durable rules has two main scale challenges (the second one is a consequence of how the first is addressed): 1. Adding more processes to compute rules 2. Data partitioning to increase the cache throughput.  
+The goal of scaling out is to increase the system throughput when adding more hardware. Durable Rules has two interesting scale challenges (the second one is a consequence of how the first is addressed): 1. Adding more processes to compute rules 2. Data partitioning to increase the cache throughput.  
 
 ![Scale](https://raw.github.com/jruizgit/rules/master/scale.jpg)  
 
-First let's talk about adding more processes. In the [inference](concepts#inference) section, I glossed over the details of steps 2.iv and 3.iv. The forward chaining algorithms published require heavy use of memory. In order to scale, and be able to use several cores to evaluate the same ruleset, it is necessary to store the state in a cache external to the processes. There are three important challenges with this approach:  
+First let's consider the problem of adding more processes. In the [inference](concepts#inference) section, I glossed over the details of steps 2.iv and 3.iv. The forward chaining algorithms described in published white-papers require heavy use of memory. In order to scale out, and be able to use several cores to evaluate the same ruleset, it is necessary to store the state in a cache external to the processes. There are three important challenges with this approach:  
 
 1. Concurrent evaluation of join
 2. Reducing the number of cache access
@@ -439,7 +439,7 @@ The join evaluation works as follows:
 
 Storing the event changes and evaluating joins can be done in a single redis access, ensuring consistency and reducing the number of cache accesses.  
 
-As more processes are added, the redis server is eventually going to limit the system throughput. To overcome this problem, Durable Rules implements a simple data partitioning scheme: Given an array of redis server addresses, each will be considered a different partition, the first one will be the primary. The primary partition stores a lookup table user state id (sid) -> redis server address. When a 'sid' is first seen in a process the primary partition is asked to assign a partition (round robin selection) or provide one if already assigned.  
+As more processes are added, the redis server eventually limits the system throughput. To overcome this problem, Durable Rules implements a simple data partitioning scheme: Given an array of redis server addresses, each will be considered a different partition, the first one will be the primary. The primary partition stores a lookup table user state id (sid) -> redis server address. When a 'sid' is first seen in a process the primary partition is asked to assign a partition (round robin selection) or provide one if already assigned.  
 
 The code below illustrates how to setup a server that uses 12 processes and 3 partitions, where redis servers are listening to 'tmp/redis0.sock', 'tmp/redis1.sock' and 'tmp/redis2.sock' (as an aside I found this configuration provides the highest throughput in my imac quad core i5-3.7, 16GB).
 
@@ -461,7 +461,7 @@ else {
         // rulesets definitions go here
     }, '', ['/tmp/redis0.sock', '/tmp/redis1.sock', '/tmp/redis2.sock']);
 }
-
+```
 [top](Concepts#table-of-contents)  
 
 #### Consistency

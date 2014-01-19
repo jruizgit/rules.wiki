@@ -314,7 +314,7 @@ POST: http://example.com/ping/1
 [top](Concepts#table-of-contents)  
 
 #### Internal Messages
-Events can also be raised between rulesets hosted in the same system, which enables faster event coordination between application components (provided the application has been component-ized using rulesets, statecharts and flowcharts). Messages are JSON objects, have a unique identifier named 'id', in contrast with the REST API, internal messages need to have a property named 'program' which defines the ruleset the message is addressed to and a a property named 'sid', which identifies the user state id the message is addressed to. The example below shows a two statecharts, one named 'ping' and a second one named 'pong' sending internal messages to each other.
+Events can also be raised between rulesets hosted in the same system, which enables faster event coordination between application components (provided the application has been component-ized using rulesets, statecharts and flowcharts). Messages are JSON objects and have a unique identifier named 'id'. Contrasting with the REST API, internal messages have a property named 'program', which defines the ruleset the message is addressed to and a a property named 'sid', which identifies the user state the message is addressed to. The example below shows a two statecharts, one named 'ping' and a second one named 'pong' sending internal messages to each other.
 
 ```javascript
 var d = require('durable');
@@ -419,10 +419,9 @@ Below is the tree constructed by Durable Rules when running the ruleset above.
 
 1. Let's start by posting the following message:
 ```javascript
-http://www.durablejs.org/examples/simple/1
+http://www.durablejs.org/examples/simple/mySession
 {
     id: 1,
-    sid: 'mySession',
     amount: 500
 }
 ```

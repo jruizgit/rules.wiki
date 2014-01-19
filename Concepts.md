@@ -314,7 +314,7 @@ POST: http://example.com/ping/1
 [top](Concepts#table-of-contents)  
 
 #### Internal Messages
-Events can also be raised between rulesets hosted in the same system, which enables faster event coordination between application components (provided the application has been component-ized using rulesets, statecharts and flowcharts). Messages are JSON objects and have a unique identifier named 'id'. Contrasting with the REST API, internal messages have a property named 'program', which defines the ruleset the message is addressed to and a a property named 'sid', which identifies the user state the message is addressed to. The example below shows a two statecharts, one named 'ping' and a second one named 'pong' sending internal messages to each other.
+Events can also be raised between rulesets hosted in the same system, which enables faster event coordination between application components (provided the application has been component-ized using rulesets, statecharts and flowcharts). Messages are JSON objects and have a unique identifier named 'id'. Contrasting with the REST API, internal messages have a property named 'program', which defines the ruleset the message is addressed to and a a property named 'sid', which identifies the user state the message is addressed to. Internal messages are sent using the `post` function in the user state passed to an action. The example below shows a two statecharts, one named 'ping' and a second one named 'pong' sending internal messages to each other.
 
 ```javascript
 var d = require('durable');
@@ -360,7 +360,7 @@ d.run({
 [top](Concepts#table-of-contents)  
 
 #### Signals
-When rulesets, statecharts or flowcharts initiate parallel execution, the child rulesets (statecharts or flowcharts) can coordinate and synchronize with the parent by sending signals. A signal is a Message, a JSON object with a unique identifier named 'id'. As opposed to internal messages signals don't have 'program' nor 'sid' property.
+When rulesets, statecharts or flowcharts initiate parallel execution, the children rulesets (statecharts or flowcharts) can coordinate and synchronize with the parent by sending signals. A signal is a Message, a JSON object with a unique identifier named 'id'. As opposed to internal messages signals don't have 'program' nor 'sid' property. Signals are sent using the `signal` function in the user state passed to an action. The example below illustrates how a parent statechart coordinates with two children statecharts, which send a signal when transitioning to the 'end' state.
 
 ```javascript
     approval$state: {

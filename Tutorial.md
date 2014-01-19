@@ -12,7 +12,7 @@ In this tutorial we are going to build an expense approval process. This is the 
 * If the expense is greater than $1000, it is automatically denied
 * Otherwise, an email is sent to the approver with a link to the approval web page
 * The approver selects approve\deny in the web page
-* If the approver doesn't respond on time, the email will be resent once 
+* If the approver doesn't respond on time, the email is resent once 
 * After retrying if the approver does not click on the web page, the request is denied  
 
 ### Ruleset

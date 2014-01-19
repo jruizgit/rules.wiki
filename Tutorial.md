@@ -19,9 +19,6 @@ In this tutorial we are going to build an expense approval process. The objectiv
 First we will define a couple of rules.  
 1. Using your favorite text editor, create a test.js file (documents/approve/test.js)  
 2. Copy\Paste the program below and save  
-3. Make sure redis is running (see setup for details)  
-4. Start a terminal, goto documents/approve, type node test.js  
-
 ```javascript
 var d = require('durable');
 d.run({
@@ -37,8 +34,17 @@ d.run({
     }
 });   
 ```
+3. Make sure redis is running (see setup for details)  
+4. Start a terminal, goto documents/approve, type node test.js  
 5. Open a browser and navigate to http://localhost:5000/approve/1/admin.html  
-6. Type the following 
+6. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+```javascript
+{ "id":1, "amount":500 }
+```
+7. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+```javascript
+{ "id":1, "amount":1500 }
+```
 [top](approve-tutorial#table-of-contents)  
 
 ### Timers

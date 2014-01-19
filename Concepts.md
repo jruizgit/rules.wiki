@@ -314,7 +314,7 @@ POST: http://example.com/ping/1
 [top](Concepts#table-of-contents)  
 
 #### Internal Messages
-Events can also be raised between rulesets hosted in the same system, which enables faster event coordination between application components (provided the application has been component-ized using rulesets, statecharts and flowcharts). 
+Events can also be raised between rulesets hosted in the same system, which enables faster event coordination between application components (provided the application has been component-ized using rulesets, statecharts and flowcharts). Messages are JSON objects, have a unique identifier named 'id', in contrast with the REST API, internal messages need to have a property named 'program' which defines the ruleset the message is addressed to and a a property named 'sid', which identifies the user state id the message is addressed to. The example below shows a two statecharts, one named 'ping' and a second one named 'pong' sending internal messages to each other.
 
 ```javascript
 var d = require('durable');
@@ -322,9 +322,7 @@ d.run({
     ping$state: {
         s: {
             tr: {
-                run: function (s) {
-                     s.i = 0;
-                },
+                run: function (s) { s.i = 0; },
                 to: 'r'
             }
         },            
@@ -333,7 +331,6 @@ d.run({
                 when: { content: 'ping' },
                 run: function (s) {
                     ++s.i;
-
                     s.post({ program: 'pong', sid: s.id, id: s.id + '.' + s.i, content: 'pong' });
                 },
                 to: 'r'
@@ -343,9 +340,7 @@ d.run({
     pong$state: {
         s: {
             tr: {
-                run: function (s) {
-                    s.i = 0;
-                },
+                run: function (s) { s.i = 0; },
                 to: 'r'
             }
         },

@@ -16,6 +16,12 @@ In this tutorial we are going to build an expense approval process. The objectiv
 * After retrying if the approver does not click on the web page, the request is denied  
 
 ### Ruleset
+First we will define a couple of rules. 
+1. Using your favorite text editor, create a test.js file (documents/approve/test.js)
+2. Copy\Paste the program below and save
+3. Make sure redis is running (see setup for details)
+4. Start a terminal, goto documents/approve, type node test.js
+
 ```javascript
 var d = require('durable');
 d.run({

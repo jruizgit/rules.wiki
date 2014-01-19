@@ -316,6 +316,52 @@ POST: http://example.com/ping/1
 #### Internal Messages
 Events can also be raised between rulesets hosted in the same system, which enables faster event coordination between application components (provided the application has been component-ized using rulesets, statecharts and flowcharts). 
 
+```javascript
+var d = require('durable');
+d.run({
+    ping$state: {
+        s: {
+            tr: {
+                run: function (s) {
+                     s.i = 0;
+                },
+                to: 'r'
+            }
+        },            
+        r: {
+            ft: {
+                when: { content: 'ping' },
+                run: function (s) {
+                    ++s.i;
+
+                    s.post({ program: 'pong', sid: s.id, id: s.id + '.' + s.i, content: 'pong' });
+                },
+                to: 'r'
+            }
+        }
+    },
+    pong$state: {
+        s: {
+            tr: {
+                run: function (s) {
+                    s.i = 0;
+                },
+                to: 'r'
+            }
+        },
+        r: {
+            ft: {
+                when: { content: 'pong' },
+                run: function (s) {
+                    ++s.i;
+                    s.post({ program: 'ping', sid: s.id, id: s.id + '.' + s.i, content: 'ping' });
+                },
+                to: 'r'
+            }
+        }
+    }
+));
+```
 [top](Concepts#table-of-contents)  
 
 #### Signals

@@ -16,7 +16,6 @@
   * [Inference](concepts#inference)
   * [Scale](concepts#scale)
   * [Consistency](concepts#consistency)
-  * [Benchmark](concepts#benchmark)  
 
 ### Introduction
 ------
@@ -223,11 +222,11 @@ Expressions are used to define the rules antecedent. Each expression is a Json o
 
 [top](Concepts#table-of-contents)  
 #### Event Algebra  
-There are two expression operators, which allow for complex coordination of events also known as event algebra. `$all` wait for all matching events to happen. `$any` wait for any matching event to occur.  
+There are two interesting operators, which compose well with expressions and allow for sophisticated coordination of events: `$all` wait for all matching events to happen. `$any` wait for any matching event to occur.  
 * $all: { name: expression, name: expression...}  
 * $any: { name: expression, name: expression...}  
 
-These two operators can be combined as in the example below (will wait for the first of two cases each of which will wait for two events):  
+The example below uses both operators to wait for the first of two cases each of which will wait for two events:  
 
 ```javascript
 var d = require('durable');
@@ -252,6 +251,8 @@ d.run({
 [top](Concepts#table-of-contents)  
 
 #### Actions
+
+Actions are the rules consequent (they compose with statecharts and flowcharts as well). Actions are javascript functions, which react to events. Actions can be synchronous (very useful for calculations) and asynchronous (typically used for async I/O).  
 
 Synchronous actions take the user state as a parameter. Errors are returned by throwing exceptions.  
 
@@ -297,7 +298,6 @@ d.run({
 });
 ```
 [top](Concepts#table-of-contents)  
-
 
 ### Event Sources
 ------
@@ -464,6 +464,8 @@ else {
 
 #### Consistency
 
+Durable rules guarantees events are never lost and dispatched at least once. To illustrate how this is achieved it is best to describe the internal event evaluation mechanism as a consistency cycle.
+
 ![Consistency Statechart](https://raw.github.com/jruizgit/rules/master/state.jpg)
 
 1. Peek Action  
@@ -484,8 +486,5 @@ else {
 
 Note: If an error happens at any point after #1 (which runs as a single redis script), the action will be picked up again when its score is less than `new Date().getTime()`. The implication is that all operations,  including the action function, will be executed at least once, therefore they have to be idempotent.
   
-[top](Concepts#table-of-contents)  
-
-#### Benchmark
 [top](Concepts#table-of-contents)  
 

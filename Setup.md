@@ -40,10 +40,18 @@ Now that your cache and web server are ready, let's write our first program:
 5. Type or copy and save the following code:
 ```javascript
 var d = require('durable');  
-
+var d = require('durable');
+d.run({
+    helloworld: {
+        r1: {
+            when: { content: 'first' },
+            run: function(s) { console.log('Hello world'); }
+        }
+    }
+});   
 ```
 6. In the terminal type `node test.js`.  
-7. Open the web browser and go to: http://localhost:5000/sequence/1/admin.html. 
+7. Open the web browser and go to: http://localhost:5000/helloworld/1/admin.html. 
 8. Type the message definition in the textbox at the bottom and click the 'Post Message' button.
 ```javascript
 { "id":1, "content":"first" }  

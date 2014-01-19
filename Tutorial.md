@@ -43,7 +43,7 @@ d.run({
 ```
 7. Type the message definition in the textbox at the bottom and click the 'Post Message' button
 ```javascript
-{ "id":1, "amount":1500 }
+{ "id":2, "amount":1500 }
 ```
 [top](approve-tutorial#table-of-contents)  
 

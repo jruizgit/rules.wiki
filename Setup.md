@@ -2,24 +2,24 @@
 durable.js relies on Redis version 2.8  
   
 1. If you are using mac:
-  1. Make sure you have XCode installed, you can get this from App Store.
+  1. Make sure you have XCode installed, you can get this from App Store
   2. Download command line tools (File->Preferences->Downloads)
-2. Download [Redis](http://download.redis.io/releases/redis-2.8.4.tar.gz).   
-3. Extract the zip\tgz package into a directory (for example, library\redis).  
+2. Download [Redis](http://download.redis.io/releases/redis-2.8.4.tar.gz)   
+3. Extract the tar.gz package into a directory (for example, library\redis)  
 4. Compile Redis:
   1. Start a terminal
   2. cd documents\redis\src
   3. make
-5. Configure Redis
-  1. open the library\redis\redis.conf file in your favorite editor
-  2. change the following entries:
+5. Configure Redis:
+  1. Open the library\redis\redis.conf file in your favorite editor
+  2. Change the following entries:
     * Uncomment `port 0`
     * Uncomment `unixsocket /tmp/redis.sock`
     * Uncomment `unixsocketperm 755`
     * Comment `save 900 1`, `save 300 10`, `save 60 10000`
-6. Start Redis 
+6. Start Redis: 
   1. Start a terminal
-  2. cd library\redis
+  2. cd library/redis
   3. src/redis-server redis.conf
   
 For more information go to: http://redis.io/download
@@ -42,7 +42,7 @@ Now that your cache and web server are ready, let's write our first program:
 var d = require('durable');  
 
 ```
-6. In the command prompt or terminal type `node test.js`.  
+6. In the terminal type `node test.js`.  
 7. Open the web browser and go to: http://localhost:5000/sequence/1/admin.html. 
 8. Type the message definition in the textbox at the bottom and click the 'Post Message' button.
 ```javascript

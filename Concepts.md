@@ -23,7 +23,7 @@
 ------
 Durable rules is designed for coordinating real time event streams with long running program state. This allows for tracking and analyzing information about things that happen (events) by combining data from multiple sources and inferring more complicated circumstances. In other words, identifying meaningful events and acting on them as quickly as possible. In fact this is a very useful pattern to model applications that coordinate interactions with external services or require human intervention (business and system process management, financial applications...).
 
-[Rules](concepts#rules) are the basic building blocks of the system. Rules define actions for event patterns. Event patterns can be defined with a rich expression abstraction. An [inference](concepts#inference) algorithm enables ultra fast event pattern evaluation. More complex coordinations such as [Statechart](concepts#statechart) and [Flowchart](concepts#flowchart) are just different ways of organizing a rule set.
+[Rules](concepts#rules) are the basic building blocks of the system. Rules define actions for event patterns. Event patterns can be defined with a rich [expression](concepts#expressions) abstraction. An [inference](concepts#inference) algorithm enables ultra fast event pattern evaluation. More complex coordinations such as [Statechart](concepts#statechart) and [Flowchart](concepts#flowchart) are just different ways of organizing a rule set.
 
 Durable rules is based on the JSON type system through and through: a REST interface is exposed for posting event messages as JSON objects, program state is stored in Redis as a JSON object and rulesets are defined as a JSON objects. The result is a simple, intuitive and consistent meta-linguistic abstraction as well as optimal system performance because resources are not wasted in type system mappings. 
 
@@ -38,8 +38,7 @@ _Note: This work is the result of my own research and experimentation and does n
 ### Abstraction
 -----
 #### Rules
-Rules are the basic building blocks of the system. 
-Syntactic definition:  
+Rules are the basic building blocks of the system. Simply put, a ruleset is a set of conditions followed by actions. Syntactic definition:  
 * A ruleset has a name.  
 * A ruleset contains a set of named rules.  
 * Each rule consists of  

@@ -302,8 +302,8 @@ d.run({
 
 ### Event Sources
 ------
-#### Messages
-Message passing is the basic mechanism for coordinating events. Messages have a unique identifier, which is used to ensure the post method consistency contract. Messages are addressed to a session (user state) of a ruleset. If the addressed session doesn't exist, a new session is created. Messages can be posted to the REST API:
+#### Web Messages
+To integrate the system with the external world, events can be raised by posting JSON messages to a REST API. Messages have a unique identifier, which is used to ensure the post method consistency contract. Messages are addressed to a session (user state) of a ruleset. If the addressed session doesn't exist, a new session is created.  
 ```javascript
 POST: http://example.com/ping/1
 { 
@@ -311,11 +311,19 @@ POST: http://example.com/ping/1
     content: 'a'
 }
 ```
-Messages can also be sent internally between rulesets:
+[top](Concepts#table-of-contents)  
+
+#### Internal Messages
+Events can also be raised between rulesets hosted in the same system, which enables faster event coordination between application components (provided the application has been component-ized using rulesets, statecharts and flowcharts). 
+
+[top](Concepts#table-of-contents)  
+
+#### Signals
 
 [top](Concepts#table-of-contents)  
 
 #### Timers
+Timers are critical for coordinating events (an application needs limit the time for waiting an event to happen, an application needs to count how many events happen over a period of time...). When a timer is due, an event (message) is posted to the originating ruleset and user state (sid). The example below shows how a timer is started and how the ruleset reacts to the event raised when the timer is due.
 ```javascript
 var d = require('durable');
 d.run({

@@ -20,9 +20,7 @@
 
 ### Introduction
 ------
-Durable rules is designed for coordinating real time event streams with long running program state. This allows for tracking and analyzing information about things that happen (events) by combining data from multiple sources and inferring more complicated circumstances. In other words, identifying meaningful events and acting on them as quickly as possible. 
-
-It is also a very useful pattern to model applications that coordinate interactions with external services or require human intervention (business and system process management).
+Durable rules is designed for coordinating real time event streams with long running program state. This allows for tracking and analyzing information about things that happen (events) by combining data from multiple sources and inferring more complicated circumstances. In other words, identifying meaningful events and acting on them as quickly as possible. In fact this is a very useful pattern to model applications that coordinate interactions with external services or require human intervention (business and system process management, financial applications...).
 
 [Rules](concepts#rules) are the basic building blocks of the system. Rules define actions for event patterns. Event patterns can be defined with a rich expression abstraction. An [inference](concepts#inference) algorithm enables ultra fast event pattern evaluation. More complex coordinations such as [Statechart](concepts#statechart) and [Flowchart](concepts#flowchart) are just different ways of organizing a rule set.
 

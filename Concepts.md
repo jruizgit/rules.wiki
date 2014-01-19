@@ -360,7 +360,71 @@ d.run({
 [top](Concepts#table-of-contents)  
 
 #### Signals
+When rulesets, statecharts or flowcharts initiate parallel execution, the child rulesets (statecharts or flowcharts) can coordinate and synchronize with the parent by sending signals. A signal is a Message, a JSON object with a unique identifier named 'id'. As opposed to internal messages signals don't have 'program' nor 'sid' property.
 
+```javascript
+    approval$state: {
+        input: {
+            review: {
+                when: { subject: 'approve' },
+                run: {
+                    first$state: {
+                        send: {
+                            start: {
+                                run: function (s) { s.startTimer('first', Math.floor(Math.random() * 6)); },
+                                to: 'evaluate'
+                            }
+                        },
+                        evaluate: {
+                            wait: {
+                                when: { $t: 'first' },
+                                run: function (s) { s.signal({ id: 2, subject: 'approved' }); },
+                                to: 'end'
+                            }
+                        },
+                        end: {
+                        }
+
+                    },
+                    second$state: {
+                        send: {
+                            start: {
+                                run: function (s) { s.startTimer('second', Math.floor(Math.random() * 3)); },
+                                to: 'evaluate'
+                            }
+                        },
+                        evaluate: {
+                            wait: {
+                                when: { $t: 'second' },
+                                run: function (s) { s.signal({ id: 3, subject: 'denied' }); },
+                                to: 'end'
+                            }
+                        },
+                        end: {
+                        }
+                    }
+                },
+                to: 'pending'
+            }
+        },
+        pending: {
+            approve: {
+                when: { subject: 'approved' },
+                run: function (s) { console.log('approved'); },
+                to: 'approved'
+            },
+            deny: {
+                when: { subject: 'denied' },
+                run: function (s) { console.log('denied'); },
+                to: 'denied'
+            }
+        },
+        denied: {
+        },
+        approved: {
+        }
+    }
+```
 [top](Concepts#table-of-contents)  
 
 #### Timers

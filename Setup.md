@@ -1,26 +1,26 @@
 #### Redis install
 durable.js relies on Redis version 2.8  
   
-1. If you are using mac:  
-  a. Make sure you have XCode installed, you can get this from App Store.
-  b. Download command line tools (File->Preferences->Downloads)
+1. If you are using mac:
+  1. Make sure you have XCode installed, you can get this from App Store.
+  2. Download command line tools (File->Preferences->Downloads)
 2. Download [Redis](http://download.redis.io/releases/redis-2.8.4.tar.gz).   
 3. Extract the zip\tgz package into a directory (for example, library\redis).  
 4. Compile Redis:
-  a. Start a terminal
-  b. cd documents\redis\src
-  c. make
+  1. Start a terminal
+  2. cd documents\redis\src
+  3. make
 5. Configure Redis
-  a. open the library\redis\redis.conf file in your favorite editor
-  b. change the following entries:
+  1. open the library\redis\redis.conf file in your favorite editor
+  2. change the following entries:
     * Uncomment `port 0`
     * Uncomment `unixsocket /tmp/redis.sock`
     * Uncomment `unixsocketperm 755`
     * Comment `save 900 1`, `save 300 10`, `save 60 10000`
 6. Start Redis 
-  a. Start a terminal
-  b. cd library\redis
-  c. src/redis-server redis.conf
+  1. Start a terminal
+  2. cd library\redis
+  3. src/redis-server redis.conf
   
 For more information go to: http://redis.io/download
 

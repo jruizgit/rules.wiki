@@ -36,10 +36,9 @@ Now that your cache and web server are ready, let's write our first program:
 1. Start a terminal.  
 2. Create a directory for your app: `md /firstapp`.  
 3. In the new directory `npm install durable` (this will download durable.js and its dependencies)  
-4. In that same directory create a test.js file using your favorite editor.  
+4. In that same directory create a test.js file using your favorite editor  
 5. Type or copy and save the following code:
 ```javascript
-var d = require('durable');  
 var d = require('durable');
 d.run({
     helloworld: {
@@ -50,9 +49,9 @@ d.run({
     }
 });   
 ```
-6. In the terminal type `node test.js`.  
-7. Open the web browser and go to: http://localhost:5000/helloworld/1/admin.html. 
-8. Type the message definition in the textbox at the bottom and click the 'Post Message' button.
+6. In the terminal type `node test.js`  
+7. Open the web browser and go to: http://localhost:5000/helloworld/1/admin.html   
+8. Type the message definition in the textbox at the bottom and click the 'Post Message' button  
 ```javascript
 { "id":1, "content":"first" }  
 ```

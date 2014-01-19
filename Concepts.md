@@ -154,8 +154,7 @@ d.run({
 ```
 [top](Concepts#table-of-contents)  
 #### Parallel
-When parallel execution is started the user state is forked. Parallels can be synchronized.
-The ruleset below, when r1 antecedent is met, will start two parallel rulesets named 'one' and 'two'. Rulesets 'one' and 'two' will synchronize by signaling completion to its parent ruleset when the [timers](concepts#timers) complete.
+Parallels are expressed by defining children rulesets, statecharts or flowcharts as action objects (the property named 'run'). When parallel execution is started the user state is forked. The forker (child) user state is identified following the convention '[parentSid].[childRulesetName]'. Parallels can be synchronized by using [signals](Concepts#signals). The ruleset below, when r1 antecedent is met, will start two parallel rulesets named 'one' and 'two'. Rulesets 'one' and 'two' will synchronize by signaling completion to its parent ruleset when the [timers](concepts#timers) complete.
 ```javascript
 var d = require('durable');
 d.run({

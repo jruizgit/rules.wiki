@@ -1,9 +1,19 @@
 ### Table of contents
+* [Introduction](approve-tutorial#introduction)
 * [Ruleset](approve-tutorial#ruleset)
 * [Timers](approve-tutorial#timers)
 * [Inference](approve-tutorial#inference)
 * [Statechart](approve-tutorial#statechart)
 * [Actions](approve-tutorial#actions)  
+
+### Introduction
+In this tutorial we are going to build an expense approval process. This is the process description:
+* An employee submits an approval request, which contains the amount and the approver
+* If the expense is greater than $1000, it is automatically denied
+* Otherwise, an email is sent to the approver with a link to the approval web page
+* The approver selects approve\deny in the web page
+* If the approver doesn't respond on time, the email will be resent once 
+* After retrying if the approver does not click on the web page, the request is denied  
 
 ### Ruleset
 ```javascript

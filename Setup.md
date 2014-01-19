@@ -34,6 +34,7 @@ durable.js uses Node.js version  0.10.15.
 For more information go to: http://nodejs.org/download  
 #### First program
 Now that your cache and web server are ready, let's write our first program:  
+
 1. Start a terminal  
 2. Create a directory for your app: `md /firstapp`  
 3. In the new directory `npm install durable` (this will download durable.js and its dependencies)  

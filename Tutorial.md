@@ -221,26 +221,26 @@ d.run({
         approved: {
         }
     }
-})
+});
 
-function requestApproval(s) {
-    if (!s.i) {
-        s.i = 1;
-    } else {
-        ++s.i;
+    function requestApproval(s) {
+        if (!s.i) {
+            s.i = 1;
+        } else {
+            ++s.i;
+        } 
+
+        s.startTimer('timeout', 300);
+        console.log('request approval');
     }
 
-    s.startTimer('timeout', 300);
-    console.log('request approval');
-}
+    function approve(s) {
+        console.log('approved');
+    }
 
-function approve(s) {
-    console.log('approved');
-}
-
-function deny(s) {
-    console.log('denied');
-}
+    function deny(s) {
+        console.log('denied');
+    }
 ```
 
 2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).

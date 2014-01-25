@@ -81,7 +81,7 @@ d.run({
 });   
 ```
 
-2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details)
+2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
 3. Start a terminal, goto documents/approve, type node test.js
 4. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
 5. Type the message definition in the textbox at the bottom and click the 'Post Message' button

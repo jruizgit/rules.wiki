@@ -97,7 +97,9 @@ timed out
 [top](approve-tutorial#table-of-contents)  
 
 ### Inference
-We are going to make things more interesting by writing rules to coordinate several events using the `whenAll` (see r1, r2, r3 rules in the code snippet below)  and `any` expression operators (see r4 rule). In adding we are going to exercise rule inference (r3 rule). For detailed information see the [event algebra](http://www.github.com/jruizgit/rules/wiki/concepts#event-algebra) and the [inference](http://www.github.com/jruizgit/rules/wiki/concepts#inference)  section in the concepts page. 
+We are going to make things a little more interesting by writing rules to coordinate several events using the `whenAll` and `any` expression operators. Such operators rely on rule inference for efficient evaluation. This example will start a timer when an message event with `amount < 1000` is seen. At that point it will wait 5 minutes for a message event with `subject = 'approved'`. To learn more see the [event algebra](http://www.github.com/jruizgit/rules/wiki/concepts#event-algebra) and the [inference](http://www.github.com/jruizgit/rules/wiki/concepts#inference)  section in the concepts page.  
+
+1. In your test.js file copy\paste the program below and save
 ```javascript
 var d = require('durable');
 d.run({
@@ -116,6 +118,7 @@ d.run({
             },
             run: function(s) { 
                 s.state = 'pending';
+                s.startTimer('timeout', 300);
                 console.log('request approval');  
             }
         },
@@ -139,6 +142,32 @@ d.run({
     }
 });
 ```
+
+2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
+3. Start a terminal, goto documents/approve, type node test.js
+4. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
+5. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+```javascript
+{ "id":1, "amount":500 }
+```
+
+6. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+```javascript
+{ "id":2, "subject":"approved" }
+```
+
+7. If you take less than 5 minutes to complete step 6, in the terminal window you should see
+```
+request approval
+approved
+```
+
+7. If you take less more 5 minutes to complete step 6, in the terminal window you should see
+```
+request approval
+denied
+```
+
 [top](approve-tutorial#table-of-contents)  
 
 ### Statechart

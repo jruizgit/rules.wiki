@@ -60,7 +60,7 @@ denied
 ### Timers
 Let's add now the time dimension to our program. We are going to modify the ruleset above to start a timer when an event message with 'amount' < 1000 is seen. The timer will then trigger an action after 5 minutes. For detailed information see the [Timers](http://www.github.com/jruizgit/rules/wiki/concepts#timers) section in the concepts page. 
 
-1. In your test.js file copy\paste the program below and save  
+1. In your test.js file copy\paste the program below and save
 ```javascript
 var d = require('durable');
 d.run({
@@ -89,7 +89,7 @@ d.run({
 { "id":1, "amount":500 }
 ```
 
-6. After 5 minutes, in the terminal window you should see  
+6. After 5 minutes, in the terminal window you should see
 ```
 timed out
 ```

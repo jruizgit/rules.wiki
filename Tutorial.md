@@ -62,23 +62,23 @@ Let's add now the time dimension to our program. We are going to modify the rule
 
 1. In your test.js file copy\paste the program below and save
 ```javascript
-var d = require('durable');
-d.run({
-    approve: {
-        r1: {
-            when: { $gt: { amount: 1000 } },
-            run: function(s) { console.log('denied'); }
-        },
-        r2: {
-            when: { $lte: { amount: 1000 } },
-            run: function(s) { s.startTimer('timeout', 300); }
-        },
-        r3: {
-            when: { $t: 'timeout' },
-            run: function(s) { console.log('timed out'); }
+    var d = require('durable');
+    d.run({
+        approve: {
+            r1: {
+                when: { $gt: { amount: 1000 } },
+                run: function(s) { console.log('denied'); }
+            },
+            r2: {
+                when: { $lte: { amount: 1000 } },
+                run: function(s) { s.startTimer('timeout', 300); }
+            },
+            r3: {
+                when: { $t: 'timeout' },
+                run: function(s) { console.log('timed out'); }
+            }
         }
-    }
-});   
+    });   
 ```
 
 2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
@@ -101,46 +101,46 @@ We are going to make things a little more interesting by writing rules to coordi
 
 1. In your test.js file copy\paste the program below and save
 ```javascript
-var d = require('durable');
-d.run({
-    approve: {
-        r1: {
-            whenAll: {
-                $s: { $nex: { state: 1 } }, 
-                $m: { $gt: { amount: 1000 } }
+    var d = require('durable');
+    d.run({
+        approve: {
+            r1: {
+                whenAll: {
+                    $s: { $nex: { state: 1 } }, 
+                    $m: { $gt: { amount: 1000 } }
+                },
+                run: function(s) { console.log('denied'); }
             },
-            run: function(s) { console.log('denied'); }
-        },
-        r2: {
-            whenAll: {
-                $s: { $nex: { state: 1 } }, 
-                $m: { $lte: { amount: 1000 } }
+            r2: {
+                whenAll: {
+                    $s: { $nex: { state: 1 } }, 
+                    $m: { $lte: { amount: 1000 } }
+                },
+                run: function(s) { 
+                    s.state = 'pending';
+                    s.startTimer('timeout', 300);
+                    console.log('request approval');  
+                }
             },
-            run: function(s) { 
-                s.state = 'pending';
-                s.startTimer('timeout', 300);
-                console.log('request approval');  
+            r3: {
+                whenAll: {
+                    $s: { state: 'pending' },
+                    $m: { subject: 'approve' } 
+                },
+                run: function(s) { console.log('approved'); }
+            },
+            r4: {
+                whenAll: {
+                    $s: { state: 'pending' },
+                    m$any: {
+                        m: { subject: 'deny' },
+                        t: { $t: 'timeout' }
+                    } 
+                },
+                run: function(s) { console.log('denied'); }
             }
-        },
-        r3: {
-            whenAll: {
-                $s: { state: 'pending' },
-                $m: { subject: 'approve' } 
-            },
-            run: function(s) { console.log('approved'); }
-        },
-        r4: {
-            whenAll: {
-                $s: { state: 'pending' },
-                m$any: {
-                    m: { subject: 'deny' },
-                    t: { $t: 'timeout' }
-                } 
-            },
-            run: function(s) { console.log('denied'); }
         }
-    }
-});
+    });
 ```
 
 2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
@@ -175,53 +175,53 @@ As you can see the example above has become complex, it is not easy to understan
 
 1. In your test.js file copy\paste the program below and save
 ```javascript
-var d = require('durable');
-d.run({
-   approve$state: {
-       input: {
-           deny: {
-               when: { $gt: { amount: 1000 } },
-               run: deny,
-               to: 'denied'
-           },
-           request: {
-               when: { $lte: { amount: 1000 } },
-               run: requestApproval,
-               to: 'pending'
-           }
-       },
-       pending: {
-           request: {
-               whenAll: {
-                   $s: { $lt: { i: 3 } },
-                   $m: { $t: 'timeout' }
-               },
-               run: requestApproval,
-               to: 'pending'
-           },
-           approve: {
-               when: { subject: 'approve' },
-               run: approve,
-               to: 'approved'
-           },
-           deny: {
-               whenAny: {
-                   $m: { subject: 'deny' },
-                   s$all: {
-                       $s: { $gte: { i: 3 } },
-                       $m: { $t: 'timeout' }
-                   }
-               },
-               run: deny,
-               to: 'denied'
-           }
-       },
-       denied: {
-       },
-       approved: {
-       }
-    }
-});
+    var d = require('durable');
+    d.run({
+        approve$state: {
+            input: {
+                deny: {
+                    when: { $gt: { amount: 1000 } },
+                    run: deny,
+                    to: 'denied'
+                },
+                request: {
+                    when: { $lte: { amount: 1000 } },
+                    run: requestApproval,
+                    to: 'pending'
+                }
+            },
+            pending: {
+                request: {
+                    whenAll: {
+                        $s: { $lt: { i: 3 } },
+                        $m: { $t: 'timeout' }
+                    },
+                    run: requestApproval,
+                    to: 'pending'
+                },
+                approve: {
+                    when: { subject: 'approve' },
+                    run: approve,
+                    to: 'approved'
+                },
+                deny: {
+                    whenAny: {
+                        $m: { subject: 'deny' },
+                        s$all: {
+                            $s: { $gte: { i: 3 } },
+                            $m: { $t: 'timeout' }
+                        }
+                    },
+                    run: deny,
+                    to: 'denied'
+                }
+            },
+            denied: {
+            },
+            approved: {
+            }
+        }
+    });
 
     function requestApproval(s) {
         if (!s.i) {

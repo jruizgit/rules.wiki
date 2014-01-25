@@ -19,8 +19,7 @@ In this tutorial we are going to build an expense approval process. The objectiv
 First we will define a couple of rules: 'r1' will log 'denied' to the console is a message with 'amount' greater than 1000 is sent. 'r2' will log 'approved' to the console if a message with 'amount' less than or equal to 1000 is sent. For detailed information see the [Rules](http://www.github.com/jruizgit/rules/wiki/concepts#rules) and [Expressions](http://www.github.com/jruizgit/rules/wiki/concepts#expressions) section in the concepts page.   
   
 1. Using your favorite text editor, create a test.js file (documents/approve/test.js)  
-2. Copy\Paste the program below and save:  
-
+2. Copy\Paste the program below and save  
 ```javascript
 var d = require('durable');
 d.run({

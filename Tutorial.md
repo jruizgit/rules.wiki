@@ -34,7 +34,8 @@ d.run({
         }
     }
 });   
-```  
+```
+
 3. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details)  
 4. Start a terminal, goto documents/approve, type node test.js  
 5. Open a browser and navigate to http://localhost:5000/approve/1/admin.html  

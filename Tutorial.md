@@ -162,7 +162,7 @@ request approval
 approved
 ```
 
-7. If you take less more 5 minutes to complete step 6, in the terminal window you should see
+8. If you take less more 5 minutes to complete step 6, in the terminal window you should see
 ```
 request approval
 denied
@@ -171,8 +171,9 @@ denied
 [top](approve-tutorial#table-of-contents)  
 
 ### Statechart
-As you can see the example above has become complex, it is not easy to understand. A little bit of structure would help. A statechart is a great way of organizing reactions to events in different stages. In the code below we have four states: 'initial', which waits for a message with the amount property. 'pending', which waits for a message with subject 'approved', 'denied' or a timeout. 'approved' and 'denied' are the final outcome states. For detailed information see the [statechart](http://www.github.com/jruizgit/rules/wiki/concepts#statechart)  section in the concepts page.
+As you can see the example above has become complex, it is not easy to understand. A little bit of structure would help. A statechart is a great way of organizing reactions to events in different stages. In the code below we have four states: 'initial', which waits for a message with the amount property. 'pending', which waits for a message with subject 'approved', 'denied' or a timeout. 'approved' and 'denied' are the final outcome states. Notice how the statemachine retries a couple of times before moving to the denied state. For detailed information see the [statechart](http://www.github.com/jruizgit/rules/wiki/concepts#statechart)  section in the concepts page.  
 
+1. In your test.js file copy\paste the program below and save
 ```javascript
 var d = require('durable');
 d.run({
@@ -222,6 +223,12 @@ d.run({
     }
 });
 function requestApproval(s) {
+    if (!s.i) {
+        s.i = 1;
+    } else {
+        ++s.i;
+    }
+
     s.startTimer('timeout', 300);
     console.log('request approval');
 }
@@ -232,6 +239,15 @@ function deny(s) {
     console.log('denied');
 }
 ```
+
+2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
+3. Start a terminal, goto documents/approve, type node test.js
+4. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
+5. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+```javascript
+{ "id":1, "amount":500 }
+```
+
 [top](approve-tutorial#table-of-contents)  
 
 ### Actions

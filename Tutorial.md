@@ -21,19 +21,19 @@ First we will define a couple of rules: 'r1' will log 'denied' to the console is
 1. Using your favorite text editor, create a test.js (documents/approve/test.js)
 2. Copy\Paste the program below and save
 ```javascript
-var d = require('durable');
-d.run({
-    approve: {
-        r1: {
-            when: { $gt: { amount: 1000 } },
-            run: function(s) { console.log('denied'); }
-        },
-        r2: {
-            when: { $lte: { amount: 1000 } },
-            run: function(s) { console.log('approved'); }
+    var d = require('durable');
+    d.run({
+        approve: {
+            r1: {
+                when: { $gt: { amount: 1000 } },
+                run: function(s) { console.log('denied'); }
+            },
+            r2: {
+                when: { $lte: { amount: 1000 } },
+                run: function(s) { console.log('approved'); }
+            }
         }
-    }
-});   
+    });   
 ```
 
 3. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details)

@@ -20,7 +20,6 @@ First we will define a couple of rules: 'r1' will log 'denied' to the console is
   
 1. Using your favorite text editor, create a test.js file (documents/approve/test.js)  
 2. Copy\Paste the program below and save  
-
 ```javascript
 var d = require('durable');
 d.run({

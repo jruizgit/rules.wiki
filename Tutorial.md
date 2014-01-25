@@ -177,49 +177,49 @@ As you can see the example above has become complex, it is not easy to understan
 ```javascript
 var d = require('durable');
 d.run({
-    approve$state: {
-        input: {
-            deny: {
-                when: { $gt: { amount: 1000 } },
-                run: deny,
-                to: 'denied'
-            },
-            request: {
-                when: { $lte: { amount: 1000 } },
-                run: requestApproval,
-                to: 'pending'
-            }
-        },
-        pending: {
-            request: {
-                whenAll: {
-                    $s: { $lt: { i: 3 } },
-                    $m: { $t: 'timeout' }
-                },
-                run: requestApproval,
-                to: 'pending'
-            },
-            approve: {
-                when: { subject: 'approve' },
-                run: approve,
-                to: 'approved'
-            },
-            deny: {
-                whenAny: {
-                    $m: { subject: 'deny' },
-                    s$all: {
-                        $s: { $gte: { i: 3 } },
-                        $m: { $t: 'timeout' }
-                    }
-                },
-                run: deny,
-                to: 'denied'
-            }
-        },
-        denied: {
-        },
-        approved: {
-        }
+   approve$state: {
+       input: {
+           deny: {
+               when: { $gt: { amount: 1000 } },
+               run: deny,
+               to: 'denied'
+           },
+           request: {
+               when: { $lte: { amount: 1000 } },
+               run: requestApproval,
+               to: 'pending'
+           }
+       },
+       pending: {
+           request: {
+               whenAll: {
+                   $s: { $lt: { i: 3 } },
+                   $m: { $t: 'timeout' }
+               },
+               run: requestApproval,
+               to: 'pending'
+           },
+           approve: {
+               when: { subject: 'approve' },
+               run: approve,
+               to: 'approved'
+           },
+           deny: {
+               whenAny: {
+                   $m: { subject: 'deny' },
+                   s$all: {
+                       $s: { $gte: { i: 3 } },
+                       $m: { $t: 'timeout' }
+                   }
+               },
+               run: deny,
+               to: 'denied'
+           }
+       },
+       denied: {
+       },
+       approved: {
+       }
     }
 });
 

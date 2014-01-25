@@ -222,6 +222,7 @@ d.run({
         }
     }
 });
+
 function requestApproval(s) {
     if (!s.i) {
         s.i = 1;
@@ -232,9 +233,11 @@ function requestApproval(s) {
     s.startTimer('timeout', 300);
     console.log('request approval');
 }
+
 function approve(s) {
     console.log('approved');
 }
+
 function deny(s) {
     console.log('denied');
 }

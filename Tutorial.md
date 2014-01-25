@@ -58,7 +58,7 @@ denied
 [top](approve-tutorial#table-of-contents)  
 
 ### Timers
-Let's add now the time dimension to our program. We are going to modify the ruleset above to start a timer when an event message with 'amount' < 1000 is seen. The timer will then trigger an action after 5 minutes. For detailed information see the [timers](http://www.github.com/jruizgit/rules/wiki/concepts#timers) section in the concepts page. 
+Let's add now the time dimension to our program. We are going to modify the ruleset above to start a timer when an event message with `amount < 1000` is seen. The timer then triggers an action after 5 minutes. For detailed information see the [timers](http://www.github.com/jruizgit/rules/wiki/concepts#timers) section in the concepts page. 
 
 1. In your test.js file copy\paste the program below and save
 ```javascript
@@ -97,7 +97,7 @@ timed out
 [top](approve-tutorial#table-of-contents)  
 
 ### Inference
-We are going to make things a little more interesting by writing rules to coordinate several events using the `whenAll` and `any` expression operators. Such operators rely on rule inference for efficient evaluation. This example will start a timer when an message event with `amount < 1000` is seen. At that point it will wait 5 minutes for a message event with `subject = 'approved'`. To learn more see the [event algebra](http://www.github.com/jruizgit/rules/wiki/concepts#event-algebra) and the [inference](http://www.github.com/jruizgit/rules/wiki/concepts#inference)  section in the concepts page.  
+We are going to make things a little more interesting by writing rules to coordinate several events using the `whenAll` and `any` expression operators. Such operators rely on rule inference for efficient evaluation. This example starts a timer when an message event with `amount < 1000` is seen. At that point it waits 5 minutes for a message event with `subject = 'approved'`. To learn more see the [event algebra](http://www.github.com/jruizgit/rules/wiki/concepts#event-algebra) and the [inference](http://www.github.com/jruizgit/rules/wiki/concepts#inference)  section in the concepts page.  
 
 1. In your test.js file copy\paste the program below and save
 ```javascript
@@ -171,6 +171,8 @@ denied
 [top](approve-tutorial#table-of-contents)  
 
 ### Statechart
+As you can see the example above has become complex, it is not easy to understand. A little bit of structure would help. A statechart is a great way of organizing reactions to events in different stages. In the code below we have four states: 'initial', which waits for a message with the amount property. 'pending', which waits for a message with subject 'approved', 'denied' or a timeout. 'approved' and 'denied' are the final outcome states. For detailed information see the [statechart](http://www.github.com/jruizgit/rules/wiki/concepts#statechart)  section in the concepts page.
+
 ```javascript
 var d = require('durable');
 d.run({
@@ -219,6 +221,16 @@ d.run({
         }
     }
 });
+function requestApproval(s) {
+    s.startTimer('timeout', 300);
+    console.log('request approval');
+}
+function approve(s) {
+    console.log('approved');
+}
+function deny(s) {
+    console.log('denied');
+}
 ```
 [top](approve-tutorial#table-of-contents)  
 

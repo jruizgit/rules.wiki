@@ -19,8 +19,7 @@ In this tutorial we are going to build an expense approval process. The objectiv
 First we will define a couple of rules: 'r1' will log 'denied' to the console is a message with 'amount' greater than 1000 is sent. 'r2' will log 'approved' to the console if a message with 'amount' less than or equal to 1000 is sent. For detailed information see the [Rules](http://www.github.com/jruizgit/rules/wiki/concepts#rules) and [Expressions](http://www.github.com/jruizgit/rules/wiki/concepts#expressions) section in the concepts page.   
   
 1. Using your favorite text editor, create a test.js (documents/approve/test.js)
-2. Copy\Paste the program below and save  
-
+2. Copy\Paste the program below and save
 ```javascript
 var d = require('durable');
 d.run({
@@ -36,7 +35,7 @@ d.run({
     }
 });   
 ```
-  
+
 3. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details)
 4. Start a terminal, goto documents/approve, type node test.js
 5. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
@@ -59,7 +58,7 @@ denied
 [top](approve-tutorial#table-of-contents)  
 
 ### Timers
-Let's add now the time dimension to our program. We are going to modify the ruleset above to start a timer when an event message with 'amount' < 1000 is seen. The timer will then trigger an action after 5 minutes. For detailed information see the [Timers](http://www.github.com/jruizgit/rules/wiki/concepts#timers) section in the concepts page. 
+Let's add now the time dimension to our program. We are going to modify the ruleset above to start a timer when an event message with 'amount' < 1000 is seen. The timer will then trigger an action after 5 minutes. For detailed information see the [timers](http://www.github.com/jruizgit/rules/wiki/concepts#timers) section in the concepts page. 
 
 1. In your test.js file copy\paste the program below and save
 ```javascript
@@ -98,6 +97,7 @@ timed out
 [top](approve-tutorial#table-of-contents)  
 
 ### Inference
+We are going to make things more interesting by writing rules to coordinate several events using the `whenAll` (see r1, r2, r3 rules in the code snippet below)  and `any` expression operators (see r4 rule). In adding we are going to exercise rule inference (r3 rule). For detailed information see the [event algebra](http://www.github.com/jruizgit/rules/wiki/concepts#event-algebra) and the [inference](http://www.github.com/jruizgit/rules/wiki/concepts#inference)  section in the concepts page. 
 ```javascript
 var d = require('durable');
 d.run({

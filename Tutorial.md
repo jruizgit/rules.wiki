@@ -221,7 +221,7 @@ d.run({
         approved: {
         }
     }
-});
+})
 
 function requestApproval(s) {
     if (!s.i) {

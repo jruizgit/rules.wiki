@@ -40,19 +40,16 @@ d.run({
 4. Start a terminal, goto documents/approve, type node test.js  
 5. Open a browser and navigate to http://localhost:5000/approve/1/admin.html  
 6. Type the message definition in the textbox at the bottom and click the 'Post Message' button  
-
 ```javascript
 { "id":1, "amount":500 }
 ```  
 
 7. Type the message definition in the textbox at the bottom and click the 'Post Message' button  
-
 ```javascript
 { "id":2, "amount":1500 }
 ```  
 
 8. In the terminal window you should see  
-
 ```
 approved
 denied
@@ -63,7 +60,7 @@ denied
 ### Timers
 Let's add now the time dimension to our program. We are going to modify the ruleset above to start a timer when an event message with 'amount' < 1000 is seen. The timer will then trigger an action after 5 minutes. For detailed information see the [Timers](http://www.github.com/jruizgit/rules/wiki/concepts#timers) section in the concepts page. 
 
-1. In your test.js file copy\paste the program below and save:  
+1. In your test.js file copy\paste the program below and save  
 ```javascript
 var d = require('durable');
 d.run({
@@ -83,6 +80,7 @@ d.run({
     }
 });   
 ```
+
 2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details)  
 3. Start a terminal, goto documents/approve, type node test.js  
 4. Open a browser and navigate to http://localhost:5000/approve/1/admin.html  
@@ -90,6 +88,7 @@ d.run({
 ```javascript
 { "id":1, "amount":500 }
 ```
+
 6. After 5 minutes, in the terminal window you should see  
 ```
 timed out

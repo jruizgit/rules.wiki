@@ -86,14 +86,18 @@ Let's add now the time dimension to our program. We are going to modify the rule
 ```
 
 2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
-3. Start a terminal, goto documents/approve, type node test.js
-4. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
-5. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+3. Clear the redis database 
+  1. Open a terminal and goto `library/redis-2.8.1`
+  2. Type `src/redis-cli`
+  3. Type `flushdb` 
+4. Start a terminal, goto `documents/approve`, type `node test.js`
+5. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
+6. Type the message definition in the textbox at the bottom and click the 'Post Message' button
 ```javascript
 { "id":1, "amount":500 }
 ```
 
-6. After 5 minutes, in the terminal window you should see
+7. After 5 minutes, in the terminal window you should see
 ```
 timed out
 ```
@@ -148,25 +152,29 @@ We are going to make things a little more interesting by writing rules to coordi
 ```
 
 2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
-3. Start a terminal, goto documents/approve, type node test.js
-4. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
-5. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+3. Start a terminal, goto `documents/approve`, type `node test.js`
+4. Clear the redis database 
+  1. Open a terminal and goto `library/redis-2.8.1`
+  2. Type `src/redis-cli`
+  3. Type `flushdb` 
+5. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
+6. Type the message definition in the textbox at the bottom and click the 'Post Message' button
 ```javascript
 { "id":1, "amount":500 }
 ```
 
-6. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+7. Type the message definition in the textbox at the bottom and click the 'Post Message' button
 ```javascript
 { "id":2, "subject":"approved" }
 ```
 
-7. If you take less than 5 minutes to complete step 6, in the terminal window you should see
+8. If you take less than 5 minutes to complete step 7, in the terminal window you should see
 ```
 request approval
 approved
 ```
 
-8. If you take more than 5 minutes to complete step 6, in the terminal window you should see
+9. If you take more than 5 minutes to complete step 7, in the terminal window you should see
 ```
 request approval
 denied
@@ -248,25 +256,29 @@ As you can see the example above has become complex, it is not easy to understan
 ```
 
 2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
-3. Start a terminal, goto documents/approve, type node test.js
-4. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
-5. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+3. Start a terminal, goto `documents/approve`, type `node test.js`
+4. Clear the redis database 
+  1. Open a terminal and goto `library/redis-2.8.1`
+  2. Type `src/redis-cli`
+  3. Type `flushdb` 
+5. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
+6. Type the message definition in the textbox at the bottom and click the 'Post Message' button
 ```javascript
 { "id":1, "amount":500 }
 ```
 
-6. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+7. Type the message definition in the textbox at the bottom and click the 'Post Message' button
 ```javascript
 { "id":2, "subject":"approved" }
 ```
 
-7. If you take less than 5 minutes to complete step 6, in the terminal window you should see
+8. If you take less than 5 minutes to complete step 7, in the terminal window you should see
 ```
 request approval
 approved
 ```
 
-8. If you take more than 10 minutes to complete step 6, in the terminal window you should see
+9. If you take more than 10 minutes to complete step 7, in the terminal window you should see
 ```
 request approval
 request approval
@@ -341,15 +353,19 @@ Logging to the console is not that interesting, in this section we are going to 
     }
 ```
 4. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
-5. Start a terminal, goto documents/approve, type node test.js
-6. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
-7. Type the message definition in the textbox at the bottom and click the 'Post Message' button (set a real email address in the 'from' and 'to' fields:
+5. Start a terminal, goto `documents/approve`, type `node test.js`
+6. Clear the redis database 
+  1. Open a terminal and goto `library/redis-2.8.1`
+  2. Type `src/redis-cli`
+  3. Type `flushdb` 
+7. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
+8. Type the message definition in the textbox at the bottom and click the 'Post Message' button (set a real email address in the 'from' and 'to' fields:
 ```javascript
 { "id":1, "from":"youremail", "to":"youremail", "amount":500 }
 ```
 
-8. The 'request approval' message will be sent to the 'to' email address
-9. The 'request denied' message will be sent to the 'from' email address after 10 minutes
+9. The 'request approval' message will be sent to the 'to' email address
+10. The 'request denied' message will be sent to the 'from' email address after 10 minutes
 
 [top](approve-tutorial#table-of-contents)  
 ### Hosting

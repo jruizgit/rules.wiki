@@ -397,7 +397,7 @@ var stat = require('node-static');
 
 4. Using you favorite html editor create an html file documents\approve\approve.html
 5. Paste the following code in the file
-```javascript
+```html
 <html>
 <head>
     <title>Approval page</title>
@@ -406,7 +406,8 @@ var stat = require('node-static');
 <h3> Do you approve the expense?</h3>
 <script type="text/javascript" src="http://d3js.org/d3.v3.min.js?3.1.9"></script>
 <script type="text/javascript">
-
+```
+```javascript
     function post(choice) {
         server.post('{ "id":"' + Math.floor(Math.random()*1000) + '", "subject":"' + choice + '"}', function(err) {
             if (err) {
@@ -458,7 +459,8 @@ var stat = require('node-static');
             .attr('id', 'deny')
             .attr('value', 'No')
             .on('click', deny);
-
+```
+```html
 </script>
 </body>
 </html>

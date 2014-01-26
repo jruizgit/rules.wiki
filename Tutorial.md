@@ -272,6 +272,14 @@ denied
 [top](approve-tutorial#table-of-contents)  
 
 ### Actions
+Logging to the console is not that interesting, in this section we are going to enable our rules send email messages. Aside from the synchronous actions used in previous examples to log messages to the console, we can integrate asynchronous I/O actions following the simple node.js convention. Note that we are going to build this functionality on top of the example presented in the previous [statechart](approve-tutorial#statechart) section. For more details visit the [actions](http://www.github.com/jruizgit/rules/wiki/concepts#statechart) section in the concepts page.  
+
+1. Paste the following line to the top of the test.js file
+```javascript
+var mailer = require('nodemailer');
+```
+
+2. Replace the `requestApproval`, `approve` and `deny` functions in the example above with the functions below
 ```javascript
 function deny (s, complete) {
     setState(s);
@@ -318,4 +326,5 @@ function setState(s) {
     }
 }
 ```
+
 [top](approve-tutorial#table-of-contents)  

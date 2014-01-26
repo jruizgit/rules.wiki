@@ -162,7 +162,7 @@ request approval
 approved
 ```
 
-8. If you take less more 5 minutes to complete step 6, in the terminal window you should see
+8. If you take more than 5 minutes to complete step 6, in the terminal window you should see
 ```
 request approval
 denied
@@ -249,6 +249,24 @@ As you can see the example above has become complex, it is not easy to understan
 5. Type the message definition in the textbox at the bottom and click the 'Post Message' button
 ```javascript
 { "id":1, "amount":500 }
+```
+
+6. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+```javascript
+{ "id":2, "subject":"approved" }
+```
+
+7. If you take less than 5 minutes to complete step 6, in the terminal window you should see
+```
+request approval
+approved
+```
+
+8. If you take more than 10 minutes to complete step 6, in the terminal window you should see
+```
+request approval
+request approval
+denied
 ```
 
 [top](approve-tutorial#table-of-contents)  

@@ -353,7 +353,7 @@ Logging to the console is not that interesting, in this section we are going to 
 
 [top](approve-tutorial#table-of-contents)  
 ### Hosting
-When running the example in the previous section, you might have noticed the link in the email was broken. In this section we are going to fix that problem by hosting the 'approve' and 'deny' webpage. Durable rules relies on Node.js and gives developers the opportunity to reuse the application object.
+When running the example in the previous section, you might have noticed the link in the email was broken. In this section we are going to fix that problem by hosting the 'approve' and 'deny' webpage building on top of the code described in the [actions](approve-tutorial#actions) section. Durable rules relies on Node.js and gives developers the opportunity to use the Node.js app object. Note how in the code in the approval.html page defined below we raise an event by posting a message to the REST interface. To learn more visit the [web messages](http://www.github.com/jruizgit/rules/wiki/concepts#web-messages) section in the concepts page.
 
 1. Install node static
   1. Open a terminal and go to documents/approve
@@ -363,5 +363,90 @@ When running the example in the previous section, you might have noticed the lin
 var stat = require('node-static');
 ```
 
-2. 
+3. Right after the statecahrt definition add the following code
+```javascript
+    // other code omitted for clarity
+    var d = require('durable');
+    d.run({
+        approve$state: {
+    // other code omitted for clarity
+    }, '', null, function(host) {
+        var fileServer = new stat.Server(__dirname);
+        host.getApp().get('/approve.html', function (request, response) {
+            request.addListener('end', function () {
+                fileServer.serveFile('/approve.html', 200, {}, request, response);
+            }).resume();
+        });
+    });
+```
+
+4. Using you favorite html editor create an html file documents\approve\approve.html
+5. Paste the following code in the file
+```html
+<html>
+<head>
+    <title>Approval page</title>
+</head>
+<body>
+<h3> Do you approve the expense?</h3>
+<script type="text/javascript" src="http://d3js.org/d3.v3.min.js?3.1.9"></script>
+<script type="text/javascript">
+
+    function post(choice) {
+        server.post('{ "id":"' + Math.floor(Math.random()*1000) + '", "subject":"' + choice + '"}', function(err) {
+            if (err) {
+                alert(err.responseText);
+            }
+            else {
+                alert('OK');
+            }
+        });
+    }
+
+    function approve() {
+        post('approve');
+    }
+
+    function deny() {
+        post('deny');
+    }
+
+
+    function getQueryVariables(query) {
+        query = query.substring(1);
+        var result = {};
+        var vars = query.split('&');
+        var pair;
+        for (var i = 0; i < vars.length; i++) {
+            pair = vars[i].split('=');
+            result[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1]);
+        }
+
+        return result;
+    }
+
+    var query = getQueryVariables(window.location.search);
+    var url = 'http://localhost:5000/approve/' + query.session;
+    var server = d3.xhr(url)
+            .header('content-type', 'application/json; charset=utf-8');
+
+    var body = d3.select('body');
+    body.append('input')
+            .attr('type', 'button')
+            .attr('id', 'approve')
+            .attr('value', 'Yes')
+            .on('click', approve);
+
+    var body = d3.select('body');
+    body.append('input')
+            .attr('type', 'button')
+            .attr('id', 'deny')
+            .attr('value', 'No')
+            .on('click', deny);
+
+</script>
+</body>
+</html>
+```
+
 [top](approve-tutorial#table-of-contents)  

@@ -368,7 +368,6 @@ var stat = require('node-static');
     // other code omitted for clarity
     var d = require('durable');
     d.run({
-        approve$state: {
     // other code omitted for clarity
     }, '', null, function(host) {
         var fileServer = new stat.Server(__dirname);
@@ -382,7 +381,7 @@ var stat = require('node-static');
 
 4. Using you favorite html editor create an html file documents\approve\approve.html
 5. Paste the following code in the file
-```html
+```javascript
 <html>
 <head>
     <title>Approval page</title>

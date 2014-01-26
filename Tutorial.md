@@ -5,6 +5,7 @@
 * [Inference](approve-tutorial#inference)
 * [Statechart](approve-tutorial#statechart)
 * [Actions](approve-tutorial#actions)  
+* [Hosting](approve-tutorial#hosting)
 
 ### Introduction
 In this tutorial we are going to build an expense approval process. The objective is walk you through the different features Durable Rules supports, as well as showing a simple practical application of the technology. Let's start with a process description:
@@ -18,8 +19,11 @@ In this tutorial we are going to build an expense approval process. The objectiv
 ### Ruleset
 First we will define a couple of rules: 'r1' will log 'denied' to the console is a message with 'amount' greater than 1000 is sent. 'r2' will log 'approved' to the console if a message with 'amount' less than or equal to 1000 is sent. For detailed information see the [Rules](http://www.github.com/jruizgit/rules/wiki/concepts#rules) and [Expressions](http://www.github.com/jruizgit/rules/wiki/concepts#expressions) section in the concepts page.   
   
-1. Using your favorite text editor, create a test.js (documents/approve/test.js)
-2. Copy\Paste the program below and save
+1. Install Durable Rules library
+  1. Open a terminal and go to documents/approve
+  2. Run `npm -install 'durable'`
+2. Using your favorite text editor, create a test.js (documents/approve/test.js)
+3. Copy\Paste the program below and save
 ```javascript
     var d = require('durable');
     d.run({
@@ -36,20 +40,20 @@ First we will define a couple of rules: 'r1' will log 'denied' to the console is
     });   
 ```
 
-3. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details)
-4. Start a terminal, goto documents/approve, type node test.js
-5. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
-6. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+4. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details)
+5. Start a terminal, goto documents/approve, type node test.js
+6. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
+7. Type the message definition in the textbox at the bottom and click the 'Post Message' button
 ```javascript
 { "id":1, "amount":500 }
 ```
 
-7. Type the message definition in the textbox at the bottom and click the 'Post Message' button
+8. Type the message definition in the textbox at the bottom and click the 'Post Message' button
 ```javascript
 { "id":2, "amount":1500 }
 ```
 
-8. In the terminal window you should see
+9. In the terminal window you should see
 ```
 approved
 denied
@@ -274,7 +278,10 @@ denied
 ### Actions
 Logging to the console is not that interesting, in this section we are going to enable our rules send email messages. Aside from the synchronous actions used in previous examples to log messages to the console, we can integrate asynchronous I/O actions following the simple node.js convention. Note that we are going to build this functionality on top of the example presented in the previous [statechart](approve-tutorial#statechart) section. For more details visit the [actions](http://www.github.com/jruizgit/rules/wiki/concepts#statechart) section in the concepts page.  
 
-1. Paste the following line to the top of the test.js file (set a valid Gmail user account and password in auth object)
+1. Install nodemailer
+  1. Open a terminal and go to documents/approve
+  2. Run `npm -install 'nodemailer'`
+2. Paste the following line to the top of the test.js file (set a valid Gmail user account and password in auth object)
 ```javascript
     var mailer = require('nodemailer');
     var transport = mailer.createTransport('SMTP',{
@@ -286,7 +293,7 @@ Logging to the console is not that interesting, in this section we are going to 
     });
 ```
 
-2. Replace the `requestApproval`, `approve` and `deny` functions in the example above with the functions below
+3. Replace the `requestApproval`, `approve` and `deny` functions in the example above with the functions below
 ```javascript
     function deny (s, complete) {
         setState(s);
@@ -333,15 +340,28 @@ Logging to the console is not that interesting, in this section we are going to 
         }
     }
 ```
-2. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
-3. Start a terminal, goto documents/approve, type node test.js
-4. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
-5. Type the message definition in the textbox at the bottom and click the 'Post Message' button (set a real email address in the 'from' and 'to' fields:
+4. Make sure redis is running (see [setup](http://www.github.com/jruizgit/rules/wiki/setup) for details).
+5. Start a terminal, goto documents/approve, type node test.js
+6. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
+7. Type the message definition in the textbox at the bottom and click the 'Post Message' button (set a real email address in the 'from' and 'to' fields:
 ```javascript
 { "id":1, "from":"youremail", "to":"youremail", "amount":500 }
 ```
 
-6. The 'request approval' message will be sent to the 'to' email address
-7. The 'request denied' message will be sent to the 'from' email address after 10 minutes
+8. The 'request approval' message will be sent to the 'to' email address
+9. The 'request denied' message will be sent to the 'from' email address after 10 minutes
 
+[top](approve-tutorial#table-of-contents)  
+### Hosting
+When running the example in the previous section, you might have noticed the link in the email was broken. In this section we are going to fix that problem by hosting the 'approve' and 'deny' webpage. Durable rules relies on Node.js and gives developers the opportunity to reuse the application object.
+
+1. Install node static
+  1. Open a terminal and go to documents/approve
+  2. Run `npm -install 'node-static'`
+2. Add the following line to the top of the test.js file
+```javascript
+var stat = require('node-static');
+```
+
+2. 
 [top](approve-tutorial#table-of-contents)  

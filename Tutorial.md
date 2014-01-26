@@ -8,7 +8,7 @@
 * [Hosting](approve-tutorial#hosting)
 
 ### Introduction
-In this tutorial we are going to build an expense approval process. The objective is walk you through the different features Durable Rules supports, as well as showing a simple practical application of the technology. Let's start with a process description:
+In this tutorial we are going to build an expense approval process. The objectives are to walk you through the different features Durable Rules supports and to show a simple practical application of the technology. Let's start with a process description:
 * An employee submits an approval request, which contains the amount and the approver
 * If the expense is greater than $1000, it is automatically denied
 * Otherwise, an email is sent to the approver with a link to the approval web page

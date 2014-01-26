@@ -466,4 +466,21 @@ var stat = require('node-static');
 </html>
 ```
 
+6. Make sure redis is running
+7. Start a terminal, goto `documents/approve`, type `node test.js`
+8. Clear the redis database 
+  1. Open a terminal and goto `library/redis-2.8.1`
+  2. Type `src/redis-cli`
+  3. Type `flushdb` 
+8. Open a browser and navigate to http://localhost:5000/approve/1/admin.html
+10. Type the message definition in the textbox at the bottom and click the 'Post Message' button (set a real email address in the 'from' and 'to' fields:
+```javascript
+{ "id":1, "from":"youremail", "to":"youremail", "amount":500 }
+```
+
+11. The 'request approval' message will be sent to the 'to' email address
+12. Click the link in the email message (note the link address is localhost, so you need to open the mail in the same machine as you run the service)
+13. Click one of the 'yes' or 'no' buttons
+14. An email message with the decision outcome will be sent to the 'from' address
+
 [top](approve-tutorial#table-of-contents)  
